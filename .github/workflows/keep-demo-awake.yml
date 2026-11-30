@@ -1,0 +1,24 @@
+# The live demo's API runs on Render's free plan, which stops after 15 minutes without
+# a request and takes 2-3 minutes to start again (the site waits on it). This pings it
+# every 5 minutes so judges never meet a cold start. It stops itself after the judging
+# window so the free hours aren't used up for nothing.
+name: Keep the demo awake
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping the API
+        run: |
+          if [ "$(date -u +%Y%m%d)" -gt 20261215 ]; then
+            echo "Past 15 Dec 2026: not pinging."
+            exit 0
+          fi
+          curl -s -m 240 -o /dev/null -w "API answered %{http_code} in %{time_total}s\n" \
+            https://munim-api-af1z.onrender.com/api/v1/auth/session || echo "No answer this time"
