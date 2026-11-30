@@ -43,6 +43,11 @@ function playBeep(frequency: number, duration: number) {
 function formatResponse(r: VoiceCommandResponse): string {
   if (!r.matched) return `"${r.productName || r.originalText}" — not found`;
 
+  const name = r.matchedName || r.productName;
+  // A change to a line already on the bill says what it is now, not "Added".
+  if (r.action === 'EDIT_QTY' && r.quantity) return `${name}: quantity set to ${formatQty(r.quantity)}`;
+  if (r.action === 'EDIT_PRICE' && r.price) return `${name}: rate set to Rs ${r.price}`;
+
   const parts: string[] = [];
   if (r.action === 'REMOVE') parts.push('Removed');
   else if (r.action === 'REMOVE_LAST') parts.push('Removed last item');

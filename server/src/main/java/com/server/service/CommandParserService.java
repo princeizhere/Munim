@@ -239,7 +239,7 @@ public class CommandParserService {
         Lookups lookups = new Lookups(MAX_LOOKUPS);
 
         // Pre-normalize Hindi number words to digits in text and alternatives
-        String normalizedText = normalizeHindiNumbers(text.toLowerCase().trim());
+        String normalizedText = normalizeHindiNumbers(editVerbHeardAsCrore(text.toLowerCase().trim()));
         if (alternatives != null) {
             alternatives = alternatives.stream()
                     .map(a -> normalizeHindiNumbers(a.toLowerCase().trim()))
@@ -822,7 +822,41 @@ public class CommandParserService {
         if (shorter < 4) return false;
         if (x.startsWith(y) || y.startsWith(x)) return true;
         if (editDistance(x, y) <= (shorter >= 6 ? 2 : 1)) return true;
+        if (sameSound(x, y)) return true;
         return trigramShare(x, y) >= 0.7 && trigramShare(y, x) >= 0.7;
+    }
+
+    /**
+     * The same consonants in the same order, from the same first letter, with only the vowels heard
+     * differently (30 Nov 2026): a speech service writes "maggi" as "meggy" or "megi", the vowels of
+     * a Hindi speaker's English names drifting while the consonants stay. Loosely spelt words of 4+
+     * letters only, and at least two consonants, so a short word never stands for another.
+     */
+    static boolean sameSound(String x, String y) {
+        if (x.length() < 4 || y.length() < 4 || x.charAt(0) != y.charAt(0)) return false;
+        String a = consonants(x), b = consonants(y);
+        return a.length() >= 2 && a.equals(b);
+    }
+
+    /** A loosely spelt word's consonants: vowels and a final "y" (said "i") left out. */
+    private static String consonants(String word) {
+        String w = word.endsWith("y") ? word.substring(0, word.length() - 1) + "i" : word;
+        return w.replaceAll("[aeiou]", "");
+    }
+
+    /** A quantity change's last word heard as "crore" (or "karore") is "karo". */
+    private static final java.util.regex.Pattern CRORE_AT_END =
+            java.util.regex.Pattern.compile("\\b(?:crore|karore|krore)\\b(?=[\\s.!?,]*$)");
+
+    /**
+     * "Maggi ki quantity teen karo" comes back from the speech service as "... teen crore" (30 Nov
+     * 2026, a trader's own recording): "karo" and "crore" sound alike. In a quantity change (it names
+     * the quantity) the last word "crore" is the verb, never a number: no line is set to 3 crore.
+     */
+    static String editVerbHeardAsCrore(String text) {
+        if (text == null) return null;
+        boolean quantityChange = Arrays.stream(text.split("[^\\p{L}]+")).anyMatch(QUANTITY_NOUNS::contains);
+        return quantityChange ? CRORE_AT_END.matcher(text).replaceAll("karo") : text;
     }
 
     /** Products with a word that starts with {@code said}, both spelt loosely; none for under 3 letters. */

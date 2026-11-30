@@ -1155,6 +1155,15 @@ public class VoiceStreamHandler extends TextWebSocketHandler {
                 // An empty answer is trusted: the model heard no order (a song, chatter), and the
                 // regex parser would only guess a product from those words.
                 List<SarvamLlmParserService.ParsedItem> parsed = voiceLlm.parse(transcript, shopId);
+                if (parsed.isEmpty() && "REMOVE".equals(action)) {
+                    // "Hata do" said with a name the model didn't know (30 Nov 2026: "Parle-G hata do"
+                    // heard as "Pale ji hata do"): a remove names something on the bill, so the rule
+                    // parser's matched products are taken. An empty answer to anything else stays trusted.
+                    List<VoiceCommandResponse> rules = commandParserService
+                            .parseCommandWithAlternatives(transcript, null, shopId).stream()
+                            .filter(r -> r.isMatched() && "REMOVE".equals(r.getAction())).toList();
+                    if (!rules.isEmpty()) return rules;
+                }
                 return commandParserService.matchProducts(parsed, shopId, action);
             } catch (Exception e) {
                 log.warn("[VoiceWS] {} LLM parsing failed, falling back to regex: {}", speech.name(), e.getMessage());
