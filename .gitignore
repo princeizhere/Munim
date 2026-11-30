@@ -1,0 +1,19 @@
+node_modules
+package.json
+pnpm-lock.yaml
+
+# Claude Code project instructions — local only
+CLAUDE.md
+docs
+
+# AWS credentials — local only
+.env.aws
+
+# Supabase secret key — local only
+.env.supabase
+
+# macOS folder metadata
+.DS_Store
+
+# Local helper scripts (demo data, report checks) — local only
+scripts

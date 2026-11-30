@@ -1,0 +1,165 @@
+{
+  "name": "import_parties_photo",
+  "keep_object": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "description": "One element per customer or supplier line, in the order written.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The party's name exactly as written; null if it can't be read."
+            },
+            "mobile": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The mobile number, digits only; null if none."
+            },
+            "city": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The city or station; null if none."
+            },
+            "address": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The address; null if none."
+            },
+            "address2": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The second address line when written apart from the first; null if none."
+            },
+            "state": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The state; null if none."
+            },
+            "pin": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The PIN code; null if none."
+            },
+            "gstin": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The GSTIN; null if none."
+            },
+            "group": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The account's group as written (a Group or Under column, or the heading the line is under); null if none."
+            },
+            "balance": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The balance in rupees, without Dr/Cr; null if none."
+            },
+            "dr_cr": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "DR",
+                "CR",
+                null
+              ],
+              "description": "DR or CR written with the balance, in its cell or a Dr/Cr column, or the Debit or Credit column it stands under; null if neither."
+            },
+            "readable": {
+              "type": "boolean",
+              "description": "false if the name or a number on the line can't be made out with confidence."
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "null when readable is true (a clean line costs no answer time); when it is false, the whole line as seen, with ? for unreadable characters."
+            },
+            "role": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "seller",
+                "buyer",
+                null
+              ],
+              "description": "On a bill: seller for the firm the bill is issued by (top of the bill), buyer for the party it is issued to (Bill to, Buyer, Ship to); null on a party list."
+            }
+          },
+          "required": [
+            "name",
+            "mobile",
+            "city",
+            "address",
+            "address2",
+            "state",
+            "pin",
+            "gstin",
+            "group",
+            "balance",
+            "dr_cr",
+            "readable",
+            "text",
+            "role"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "doc_kind": {
+        "type": "string",
+        "enum": [
+          "invoice",
+          "price_list",
+          "stock_list",
+          "party_list",
+          "register",
+          "other"
+        ],
+        "description": "What the page is."
+      },
+      "headings_seen": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "The column headings seen on the page, as written, left to right; empty if none."
+      }
+    },
+    "required": [
+      "rows",
+      "doc_kind",
+      "headings_seen"
+    ],
+    "additionalProperties": false
+  }
+}

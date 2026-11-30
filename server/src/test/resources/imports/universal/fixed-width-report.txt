@@ -1,0 +1,5 @@
+STOCK SUMMARY
+Item Name                 Qty      Rate      Value
+Tata Salt 1kg              20     28.00     560.00
+Parle-G 100g               60     10.00     600.00
+Fortune Oil 1L             12    165.00   1980.00

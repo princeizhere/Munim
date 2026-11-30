@@ -1,0 +1,50 @@
+{
+  "name": "voice_order",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "Every product the command names, in the order said.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "product": {
+              "type": "string",
+              "description": "The product's name in English (Roman) letters, never Devanagari; copied exactly from the catalog list when one is given and an entry matches; else the name as said."
+            },
+            "quantity": {
+              "type": "number",
+              "description": "How many, more than 0; decimals allowed (2.5 for dhaai). 1 when not said."
+            },
+            "price": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The price said for one, in rupees; null when no price was said."
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The big unit said with the quantity, in English letters (carton, peti, case, box, bag, bundle); null when none is said or it's pieces."
+            }
+          },
+          "required": [
+            "product",
+            "quantity",
+            "price",
+            "unit"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  }
+}

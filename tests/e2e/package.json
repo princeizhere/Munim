@@ -1,0 +1,13 @@
+{
+  "name": "munim-e2e",
+  "private": true,
+  "description": "Browser checks for Munim (Playwright), run against a throwaway server on 8093 and Vite on 5193.",
+  "scripts": {
+    "start": "./run/start-server.sh && ./run/start-vite.sh",
+    "test": "node run-all.mjs",
+    "stop": "./run/stop.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

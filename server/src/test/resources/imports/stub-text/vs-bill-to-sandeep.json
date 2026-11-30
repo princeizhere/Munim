@@ -1,0 +1,68 @@
+{
+ "about": "UniversalImportTest.aBillOnTheSuppliersImport_givesOnlyItsSeller: VS's bill to SANDEEP Traders Saucer, as the AI answers it.",
+ "match": [
+  "SANDEEP Traders Saucer",
+  "BLACK soap dish"
+ ],
+ "answers": {
+  "SUPPLIERS": {
+   "doc_kind": "invoice",
+   "headings_seen": [
+    "Item name",
+    "Quantity",
+    "Price/ Unit",
+    "Amount"
+   ],
+   "rows": [
+    {
+     "name": "VS",
+     "gstin": "23ABCDE1234F1Z8",
+     "mobile": "9826012345",
+     "role": "seller",
+     "text": "VS GSTIN 23ABCDE1234F1Z8 Ph 9826012345"
+    },
+    {
+     "name": "SANDEEP Traders Saucer",
+     "role": "buyer",
+     "text": "Bill To SANDEEP Traders Saucer"
+    }
+   ]
+  },
+  "PURCHASE_LINES": {
+   "doc_kind": "invoice",
+   "headings_seen": [
+    "Item name",
+    "Quantity",
+    "Price/ Unit",
+    "Amount"
+   ],
+   "header": {
+    "party": "VS",
+    "total": 2888.0
+   },
+   "rows": [
+    {
+     "product": "BLACK soap dish",
+     "quantity": 12,
+     "price": 43.0,
+     "amount": 516.0,
+     "text": "BLACK soap dish 12 43.00 516.00"
+    },
+    {
+     "product": "WHITE soap tray",
+     "quantity": 12,
+     "price": 91.0,
+     "amount": 1092.0,
+     "text": "WHITE soap tray 12 91.00 1092.00"
+    },
+    {
+     "product": "CLEAR 4 in 1",
+     "quantity": 8,
+     "price": 160.0,
+     "amount": 1280.0,
+     "text": "CLEAR 4 in 1 8 160.00 1280.00"
+    }
+   ]
+  }
+ }
+}

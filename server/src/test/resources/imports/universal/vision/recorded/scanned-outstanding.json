@@ -1,0 +1,45 @@
+{
+  "rows" : [ {
+    "name" : "Sharma Kirana Store",
+    "name_english" : "Sharma Kirana Store",
+    "mobile" : null,
+    "reference" : "112",
+    "date" : "2026-10-12",
+    "date_text" : "12/10/2026",
+    "amount" : 6000,
+    "readable" : true,
+    "text" : "12/10/2026 112 Sharma Kirana Store 6,000.00"
+  }, {
+    "name" : "Sharma Kirana Store",
+    "name_english" : "Sharma Kirana Store",
+    "mobile" : null,
+    "reference" : "131",
+    "date" : "2026-10-20",
+    "date_text" : "20/10/2026",
+    "amount" : 6450,
+    "readable" : true,
+    "text" : "20/10/2026 131 Sharma Kirana Store 6,450.00"
+  }, {
+    "name" : "Gupta General Stores",
+    "name_english" : "Gupta General Stores",
+    "mobile" : null,
+    "reference" : "118",
+    "date" : "2026-10-15",
+    "date_text" : "15/10/2026",
+    "amount" : 3200,
+    "readable" : true,
+    "text" : "15/10/2026 118 Gupta General Stores 3,200.00"
+  }, {
+    "name" : "Rajesh Provision",
+    "name_english" : "Rajesh Provision",
+    "mobile" : null,
+    "reference" : "125",
+    "date" : "2026-10-18",
+    "date_text" : "18/10/2026",
+    "amount" : 8760.5,
+    "readable" : true,
+    "text" : "18/10/2026 125 Rajesh Provision 8,760.50"
+  } ],
+  "doc_kind" : "register",
+  "headings_seen" : [ "Date", "Bill No", "Party's Name", "Pending Amount" ]
+}

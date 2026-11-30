@@ -1,0 +1,101 @@
+{
+  "name": "bill_photo",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "Every product line on the bill, in the order printed.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "product": {
+              "type": "string",
+              "description": "The product's name as printed, in English letters; ? for each part that can't be read."
+            },
+            "short_name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The name a shopkeeper says: the brand only, from this line's own words, title-cased, with its stage number when the line has one, split from its word (\"PRO1\" -> \"Pro 1\", \"STG2\" -> \"2\"); no range, flavour or variant words, codes, sizes, counts or prices (\"KIT KAT 2F 24F 18(1+2X22.5g) Festive IN\" -> \"Kit Kat\"; \"KIT KAT 4 Finger 18(1x38.5g)\" -> \"Kit Kat\"; \"KIT KAT DELIGHTS Caramel 12(12x5g)\" -> \"Kit Kat\"; \"MAGGI 2-MINN Masala 96x70g NR IN\" -> \"Maggi\"; \"LACTOGEN PRO1 BIB 24x400g\" -> \"Lactogen Pro 1\"; \"CERELAC STG1 Wheat Apple 24x300g WS IN\" -> \"Cerelac 1\"); null if none."
+            },
+            "quantity": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Units bought, more than 0, at most 3 decimals; 1 when none is printed; null when printed but unreadable."
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The unit printed with the quantity or the rate (PC, KG, BOX, Nos), as printed; null if none."
+            },
+            "price": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Rupees for ONE unit as printed in the rate column, before any discount; amount ÷ quantity when no rate is printed; null when it can't be read or worked out."
+            },
+            "discount_percent": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The discount % printed on the line (50 for 50%); null if none."
+            },
+            "amount": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The line's amount (its total) as printed, in rupees; null if none or unreadable."
+            },
+            "mrp": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The MRP for one unit, only from a column headed MRP / M.R.P. / Retail Price / List Price / Printed Price; null if none. Never the rate."
+            },
+            "pieces_per_unit": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The pieces in ONE unit of quantity, only when the bill shows it: a pieces column beside bags/cases (Bag 1, Qty 600 -> 600), or the pack in the name (\"X 180 CAKES\" -> 180, \"24x300g\" -> 24, \"24(24x17.4g)\" -> 576); null when the unit is a piece, weight or measure, or it isn't shown."
+            },
+            "loose_pieces": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Pieces bought loose on the line besides the cases, cartons or bags in quantity (\"2 CS + 5 EA\" -> 5; a Loose/Pcs column fewer than one case); never all the line's pieces (that is pieces_per_unit); null when none."
+            }
+          },
+          "required": [
+            "product",
+            "short_name",
+            "quantity",
+            "unit",
+            "price",
+            "discount_percent",
+            "amount",
+            "mrp",
+            "pieces_per_unit",
+            "loose_pieces"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,50 @@
+{
+ "about": "imports/universal/mapping/busy-stock-two-row.csv: Busy's Stock Status, headings on two rows (Opening/Closing over Qty/Value); the closing stock is the stock now, the group rows are categories, Grand Total isn't an item.",
+ "match": [
+  "Stock Status",
+  "Dhara Oil 1L",
+  "Good Day 100g"
+ ],
+ "answers": {
+  "PRODUCTS": {
+   "doc_kind": "stock_list",
+   "headings_seen": [
+    "Item Name",
+    "Opening",
+    "Closing",
+    "Qty",
+    "Value"
+   ],
+   "rows": [
+    {
+     "name": "Parle-G 50g",
+     "qty": 60,
+     "unit": "PC",
+     "category": "Biscuits",
+     "text": "Parle-G 50g 120 PC 540.00 60 PC 270.00"
+    },
+    {
+     "name": "Good Day 100g",
+     "qty": 24,
+     "unit": "PC",
+     "category": "Biscuits",
+     "text": "Good Day 100g 40 PC 800.00 24 PC 480.00"
+    },
+    {
+     "name": "Fortune Oil 1L",
+     "qty": 12,
+     "unit": "Nos",
+     "category": "Oil",
+     "text": "Fortune Oil 1L 30 Nos 4,260.00 12 Nos 1,704.00"
+    },
+    {
+     "name": "Dhara Oil 1L",
+     "qty": 10,
+     "unit": "Nos",
+     "category": "Oil",
+     "text": "Dhara Oil 1L 18 Nos 2,520.00 10 Nos 1,400.00"
+    }
+   ]
+  }
+ }
+}

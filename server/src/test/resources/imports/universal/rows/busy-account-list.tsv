@@ -1,0 +1,17 @@
+# A Busy account list (Customers import): a title, headings, group headings, Dr/Cr in its own column,
+# an advance, a landline, a bill-wise account on two rows, a bank account, a repeated heading, a total.
+title:DEMO HARDWARE STORE
+title:List of Accounts as on 31-10-2026
+Account Name	Mobile No.	Station	GSTIN	Op. Bal.	Dr/Cr
+Sundry Debtors					
+Sharma Kirana Store	+91 90000 11223	Indore		12,450.00	Dr
+Gupta General Stores	9000012345	Dewas	27AAPFU0939F1ZV	3,200.00	Dr
+M/s Patel Traders	7000000456	Ujjain		1,500.00	Cr
+Rajesh Provision	0731-2000789	Indore		8,760.50	Dr
+Sharma Kirana Store	+91 90000 11223	Indore		550.00	Dr
+Account Name	Mobile No.	Station	GSTIN	Op. Bal.	Dr/Cr
+श्री राम किराना	८०००० ९८९३०	Mhow		२,१००.००	Dr
+Verma Medical	9000077777	Indore	27AAPFU0939F1ZX	abc	Dr
+Bank Accounts					
+State Bank of India				45,000.00	Dr
+Total				70,560.50	Dr

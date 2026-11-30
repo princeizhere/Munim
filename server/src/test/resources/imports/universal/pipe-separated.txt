@@ -1,0 +1,4 @@
+Item|Qty|Rate
+Tata Salt|20|28.00
+Parle-G|60|10.00
+Surf Excel 1kg|12|135.00

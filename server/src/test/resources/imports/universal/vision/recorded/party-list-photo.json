@@ -1,0 +1,65 @@
+{
+  "rows" : [ {
+    "name" : "Sharma Kirana Store",
+    "mobile" : "9000011223",
+    "city" : "Indore",
+    "address" : null,
+    "state" : null,
+    "pin" : null,
+    "gstin" : null,
+    "balance" : 12450.0,
+    "dr_cr" : "DR",
+    "readable" : true,
+    "text" : "1 Sharma Kirana Store 90000 11223 Indore 12,450.00 Dr"
+  }, {
+    "name" : "Gupta General Stores",
+    "mobile" : "9000012345",
+    "city" : "Dewas",
+    "address" : null,
+    "state" : null,
+    "pin" : null,
+    "gstin" : null,
+    "balance" : 3200.0,
+    "dr_cr" : "DR",
+    "readable" : true,
+    "text" : "2 Gupta General Stores 9000012345 Dewas 3,200.00 Dr"
+  }, {
+    "name" : "M/s Patel Traders",
+    "mobile" : "7000000456",
+    "city" : "Ujjain",
+    "address" : null,
+    "state" : null,
+    "pin" : null,
+    "gstin" : null,
+    "balance" : 1500.0,
+    "dr_cr" : "CR",
+    "readable" : true,
+    "text" : "3 M/s Patel Traders 7000000456 Ujjain 1,500.00 Cr"
+  }, {
+    "name" : "Rajesh Provision",
+    "mobile" : null,
+    "city" : "Indore",
+    "address" : null,
+    "state" : null,
+    "pin" : null,
+    "gstin" : null,
+    "balance" : 8760.5,
+    "dr_cr" : "DR",
+    "readable" : true,
+    "text" : "4 Rajesh Provision 0731-2000789 Indore 8,760.50 Dr"
+  }, {
+    "name" : "श्री राम किराना",
+    "mobile" : "8000098930",
+    "city" : "Mhow",
+    "address" : null,
+    "state" : null,
+    "pin" : null,
+    "gstin" : null,
+    "balance" : 2100.0,
+    "dr_cr" : "DR",
+    "readable" : true,
+    "text" : "5 श्री राम किराना 8000098930 Mhow 2,100.00 Dr"
+  } ],
+  "doc_kind" : "party_list",
+  "headings_seen" : [ "S.No", "Party Name", "Mobile", "City", "Balance", "Dr/Cr" ]
+}

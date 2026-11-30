@@ -1,0 +1,1 @@
+<html><head><style>td{color:red}</style><script>var x='<td>no</td>';</script></head><body><table border=1><tr><td colspan="3"><b>Party Ledger</b></td></tr><tr><th>Party</th><th>City</th><th>Balance</th></tr><tr><td>Sharma &amp; Sons</td><td rowspan=2>Indore</td><td>1,200.00&nbsp;Dr</td></tr><tr><td>Gupta&#39;s Store</td><td>&#8377; 300.00 Cr</td></tr></table></body></html>

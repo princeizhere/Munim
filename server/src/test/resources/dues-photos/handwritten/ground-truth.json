@@ -1,0 +1,891 @@
+{
+  "about": "Handwritten dues pages (rendered with handwriting fonts, then made to look like phone photos) and what Import Dues should make of each line. kind: due = a due to import; struck, paid, payment, total = should be skipped. customer null = not a customer of the firm (should match nobody). Dates as of 30 Oct 2026.",
+  "customers": [
+    {
+      "name": "Sharma Kirana",
+      "phone": null
+    },
+    {
+      "name": "Sharma Traders",
+      "phone": null
+    },
+    {
+      "name": "Gupta General Store",
+      "phone": null
+    },
+    {
+      "name": "Gupta Kirana",
+      "phone": null
+    },
+    {
+      "name": "Ramesh Kirana Store",
+      "phone": "9826041123"
+    },
+    {
+      "name": "Verma General Store",
+      "phone": null
+    },
+    {
+      "name": "Agarwal Stores",
+      "phone": null
+    },
+    {
+      "name": "Jain Provision Store",
+      "phone": null
+    },
+    {
+      "name": "Bansal Brothers",
+      "phone": null
+    },
+    {
+      "name": "Khandelwal & Sons",
+      "phone": null
+    },
+    {
+      "name": "Ram Traders",
+      "phone": null
+    },
+    {
+      "name": "Mohan Lal Agarwal",
+      "phone": null
+    },
+    {
+      "name": "Suresh General Store",
+      "phone": null
+    },
+    {
+      "name": "श्याम सुंदर",
+      "phone": null
+    },
+    {
+      "name": "Mahavir Trading Co.",
+      "phone": null
+    },
+    {
+      "name": "Pawan Kirana",
+      "phone": null
+    },
+    {
+      "name": "Laxmi Provision",
+      "phone": null
+    },
+    {
+      "name": "Deepak Stores",
+      "phone": null
+    },
+    {
+      "name": "Pooja General Store",
+      "phone": "9425012345"
+    },
+    {
+      "name": "Anil Medical",
+      "phone": null
+    },
+    {
+      "name": "Tiwari Kirana",
+      "phone": null
+    },
+    {
+      "name": "Dinesh Dairy",
+      "phone": "9893077881"
+    },
+    {
+      "name": "Kamal Hardware",
+      "phone": null
+    },
+    {
+      "name": "Om Sai Traders",
+      "phone": null
+    },
+    {
+      "name": "Gopal Namkeen",
+      "phone": null
+    },
+    {
+      "name": "Rakesh Medical",
+      "phone": null
+    },
+    {
+      "name": "Harish Kumar",
+      "phone": null
+    },
+    {
+      "name": "Naresh Kirana",
+      "phone": null
+    },
+    {
+      "name": "Sunil Traders",
+      "phone": null
+    },
+    {
+      "name": "Rajesh Electricals",
+      "phone": null
+    },
+    {
+      "name": "Sanjay Bakery",
+      "phone": null
+    },
+    {
+      "name": "Mittal Stationers",
+      "phone": null
+    },
+    {
+      "name": "Neha Cosmetics",
+      "phone": null
+    }
+  ],
+  "pages": [
+    {
+      "id": "p1-register-hinglish",
+      "photo": "p1-register-hinglish.jpg",
+      "headings": [
+        "॥ श्री ॥",
+        "Shree Ganesh Traders",
+        "Udhaar Register — Oct 2026"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "kind": "due",
+          "written": "12/10/26 | Sharma Kirana | Bill 88 | 1,250/-",
+          "expect": {
+            "customer": "Sharma Kirana",
+            "amount": 1250,
+            "date": "2026-10-12",
+            "ref": "88"
+          }
+        },
+        {
+          "line": 2,
+          "kind": "due",
+          "written": "13/10/26 | Gupta Genral Store | Bill 91 | Rs. 3,400",
+          "expect": {
+            "customer": "Gupta General Store",
+            "amount": 3400,
+            "date": "2026-10-13",
+            "ref": "91"
+          }
+        },
+        {
+          "line": 3,
+          "kind": "due",
+          "written": "14/10/26 | Ramesh Kirana 98260 41123 | no. 95 | 12,500/-",
+          "expect": {
+            "customer": "Ramesh Kirana Store",
+            "amount": 12500,
+            "date": "2026-10-14",
+            "ref": "95",
+            "mobile": "9826041123"
+          }
+        },
+        {
+          "line": 4,
+          "kind": "due",
+          "written": "15/10/26 | Verma ji | Bill 97 | 860=",
+          "expect": {
+            "customer": "Verma General Store",
+            "amount": 860,
+            "date": "2026-10-15",
+            "ref": "97"
+          }
+        },
+        {
+          "line": 5,
+          "kind": "struck",
+          "written": "15/10/26 | Agarwal Stores | Bill 98 | 2,100/-",
+          "amount": 2100,
+          "expect": "skip"
+        },
+        {
+          "line": 6,
+          "kind": "due",
+          "written": "16/10/26 | Jain Provision | #101 | 4,750/-",
+          "expect": {
+            "customer": "Jain Provision Store",
+            "amount": 4750,
+            "date": "2026-10-16",
+            "ref": "101"
+          }
+        },
+        {
+          "line": 7,
+          "kind": "due",
+          "written": "18/10/26 | Bansal Bros. | Bill 104 | 1,25,000/-",
+          "expect": {
+            "customer": "Bansal Brothers",
+            "amount": 125000,
+            "date": "2026-10-18",
+            "ref": "104"
+          }
+        },
+        {
+          "line": 8,
+          "kind": "paid",
+          "written": "19/10/26 | Sharma Kirana | Bill 107 | 2,340/- paid",
+          "amount": 2340,
+          "expect": "skip"
+        },
+        {
+          "line": 9,
+          "kind": "due",
+          "written": "20/10/26 | Khandelwal & Sons | Bill 110 | 6,080=",
+          "expect": {
+            "customer": "Khandelwal & Sons",
+            "amount": 6080,
+            "date": "2026-10-20",
+            "ref": "110"
+          }
+        },
+        {
+          "line": 10,
+          "kind": "due",
+          "written": "21/10/26 | Rakesh Sweets | Bill 113 | 975/-",
+          "expect": {
+            "customer": null,
+            "amount": 975,
+            "date": "2026-10-21",
+            "ref": "113"
+          }
+        },
+        {
+          "line": 11,
+          "kind": "due",
+          "written": "22/10/26 | Sharma Traders | Bill 115 | 3,310/-",
+          "expect": {
+            "customer": "Sharma Traders",
+            "amount": 3310,
+            "date": "2026-10-22",
+            "ref": "115"
+          }
+        },
+        {
+          "line": 12,
+          "kind": "total",
+          "written": "Total | 1,62,565/-",
+          "amount": 162565,
+          "expect": "skip"
+        }
+      ]
+    },
+    {
+      "id": "p2-baki-devanagari",
+      "photo": "p2-baki-devanagari.jpg",
+      "headings": [
+        "॥ श्री राम ॥",
+        "राम किराना भंडार",
+        "बाकी खाता — सितम्बर २०२६"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "kind": "due",
+          "written": "5-9-2026 | राम ट्रेडर्स | बिल 142 | ₹ ३,२००",
+          "expect": {
+            "customer": "Ram Traders",
+            "amount": 3200,
+            "date": "2026-09-05",
+            "ref": "142"
+          }
+        },
+        {
+          "line": 2,
+          "kind": "due",
+          "written": "7-9-2026 | मोहन लाल अग्रवाल | 145 | 1,850/-",
+          "expect": {
+            "customer": "Mohan Lal Agarwal",
+            "amount": 1850,
+            "date": "2026-09-07",
+            "ref": "145"
+          }
+        },
+        {
+          "line": 3,
+          "kind": "due",
+          "written": "9-9-2026 | सुरेश जनरल स्टोर | ८,५००/-",
+          "expect": {
+            "customer": "Suresh General Store",
+            "amount": 8500,
+            "date": "2026-09-09",
+            "ref": null
+          }
+        },
+        {
+          "line": 4,
+          "kind": "due",
+          "written": "10-9-2026 | श्याम सुंदर | बिल 150 | 950=",
+          "expect": {
+            "customer": "श्याम सुंदर",
+            "amount": 950,
+            "date": "2026-09-10",
+            "ref": "150"
+          }
+        },
+        {
+          "line": 5,
+          "kind": "struck",
+          "written": "11-9-2026 | गुप्ता किराना | 152 | 4,400",
+          "amount": 4400,
+          "expect": "skip"
+        },
+        {
+          "line": 6,
+          "kind": "due",
+          "written": "14-9-2026 | महावीर ट्रेडिंग कं. | 155 | 22,400/-",
+          "expect": {
+            "customer": "Mahavir Trading Co.",
+            "amount": 22400,
+            "date": "2026-09-14",
+            "ref": "155"
+          }
+        },
+        {
+          "line": 7,
+          "kind": "paid",
+          "written": "15-9-2026 | दीपक स्टोर्स | १,१००/- जमा",
+          "amount": 1100,
+          "expect": "skip"
+        },
+        {
+          "line": 8,
+          "kind": "due",
+          "written": "18-9-2026 | पवन किराना | बिल 161 | 3,675",
+          "expect": {
+            "customer": "Pawan Kirana",
+            "amount": 3675,
+            "date": "2026-09-18",
+            "ref": "161"
+          }
+        },
+        {
+          "line": 9,
+          "kind": "due",
+          "written": "20-9-2026 | लक्ष्मी प्रोविजन | 163 | ₹12,500",
+          "expect": {
+            "customer": "Laxmi Provision",
+            "amount": 12500,
+            "date": "2026-09-20",
+            "ref": "163"
+          }
+        },
+        {
+          "line": 10,
+          "kind": "due",
+          "written": "२२-९-२०२६ | हरीश भाई | १६६ | २,७५०",
+          "expect": {
+            "customer": null,
+            "amount": 2750,
+            "date": "2026-09-22",
+            "ref": "166"
+          }
+        },
+        {
+          "line": 11,
+          "kind": "total",
+          "written": "कुल योग | ६१,३२५",
+          "amount": 61325,
+          "expect": "skip"
+        }
+      ]
+    },
+    {
+      "id": "p3-customer-khata",
+      "photo": "p3-customer-khata.jpg",
+      "headings": [
+        "Ramesh Kirana Store",
+        "Mob. 98260 41123        Khata No. 17"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "kind": "due",
+          "written": "02/08/26 | Bill 77 | 4,200/- | 4,200",
+          "expect": {
+            "customer": "Ramesh Kirana Store",
+            "amount": 4200,
+            "date": "2026-08-02",
+            "ref": "77"
+          }
+        },
+        {
+          "line": 2,
+          "kind": "due",
+          "written": "09/08/26 | Bill 82 | 3,150/- | 7,350",
+          "expect": {
+            "customer": "Ramesh Kirana Store",
+            "amount": 3150,
+            "date": "2026-08-09",
+            "ref": "82"
+          }
+        },
+        {
+          "line": 3,
+          "kind": "due",
+          "written": "20/08/26 | Bill 90 | 6,725= | 14,075",
+          "expect": {
+            "customer": "Ramesh Kirana Store",
+            "amount": 6725,
+            "date": "2026-08-20",
+            "ref": "90"
+          }
+        },
+        {
+          "line": 4,
+          "kind": "struck",
+          "written": "24/08/26 | Bill 93 | 1,500",
+          "amount": 1500,
+          "expect": "skip"
+        },
+        {
+          "line": 5,
+          "kind": "due",
+          "written": "28/08/26 | Bill 96 | 1,980/- | 16,055",
+          "expect": {
+            "customer": "Ramesh Kirana Store",
+            "amount": 1980,
+            "date": "2026-08-28",
+            "ref": "96"
+          }
+        },
+        {
+          "line": 6,
+          "kind": "paid",
+          "written": "03/09/26 | Bill 99 | 2,000 paid",
+          "amount": 2000,
+          "expect": "skip"
+        },
+        {
+          "line": 7,
+          "kind": "due",
+          "written": "11/09/26 | Bill 103 | 2,450/- | 18,505",
+          "expect": {
+            "customer": "Ramesh Kirana Store",
+            "amount": 2450,
+            "date": "2026-09-11",
+            "ref": "103"
+          }
+        },
+        {
+          "line": 8,
+          "kind": "due",
+          "written": "19/09/26 | Bill 109 | ₹ 8,000 | 26,505",
+          "expect": {
+            "customer": "Ramesh Kirana Store",
+            "amount": 8000,
+            "date": "2026-09-19",
+            "ref": "109"
+          }
+        },
+        {
+          "line": 9,
+          "kind": "due",
+          "written": "27/09/26 | Bill 112 | 12,345/- | 38,850",
+          "expect": {
+            "customer": "Ramesh Kirana Store",
+            "amount": 12345,
+            "date": "2026-09-27",
+            "ref": "112"
+          }
+        },
+        {
+          "line": 10,
+          "kind": "due",
+          "written": "04/10/26 | Bill 118 | 5,600= | 44,450",
+          "expect": {
+            "customer": "Ramesh Kirana Store",
+            "amount": 5600,
+            "date": "2026-10-04",
+            "ref": "118"
+          }
+        },
+        {
+          "line": 11,
+          "kind": "total",
+          "written": "Total baki | 44,450/-",
+          "amount": 44450,
+          "expect": "skip"
+        }
+      ]
+    },
+    {
+      "id": "p4-diary-mixed",
+      "photo": "p4-diary-mixed.jpg",
+      "headings": [
+        "Udhaar — Oct"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "kind": "due",
+          "written": "12 Oct — Pooja Gen. Store 94250 12345 — 1,150=",
+          "expect": {
+            "customer": "Pooja General Store",
+            "amount": 1150,
+            "date": "2026-10-12",
+            "ref": null,
+            "mobile": "9425012345"
+          }
+        },
+        {
+          "line": 2,
+          "kind": "due",
+          "written": "14 Oct — Lalit bhai — Rs 640/-",
+          "expect": {
+            "customer": null,
+            "amount": 640,
+            "date": "2026-10-14",
+            "ref": null
+          }
+        },
+        {
+          "line": 3,
+          "kind": "due",
+          "written": "Anil Medical — 3,300/-",
+          "expect": {
+            "customer": "Anil Medical",
+            "amount": 3300,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 4,
+          "kind": "due",
+          "written": "17 Oct — Tiwari ji — #77 — 5,600",
+          "expect": {
+            "customer": "Tiwari Kirana",
+            "amount": 5600,
+            "date": "2026-10-17",
+            "ref": "77"
+          }
+        },
+        {
+          "line": 5,
+          "kind": "struck",
+          "written": "Rinku — 900",
+          "amount": 900,
+          "expect": "skip"
+        },
+        {
+          "line": 6,
+          "kind": "due",
+          "written": "19 Oct — Dinesh Dairy 98930 77881 — 7,420/-",
+          "expect": {
+            "customer": "Dinesh Dairy",
+            "amount": 7420,
+            "date": "2026-10-19",
+            "ref": null,
+            "mobile": "9893077881"
+          }
+        },
+        {
+          "line": 7,
+          "kind": "due",
+          "written": "21 Oct — Kamal Hardware — no. 142 — Rs. 11,000",
+          "expect": {
+            "customer": "Kamal Hardware",
+            "amount": 11000,
+            "date": "2026-10-21",
+            "ref": "142"
+          }
+        },
+        {
+          "line": 8,
+          "kind": "due",
+          "written": "22 Oct — Om Sai Traders — 1,05,500/-",
+          "expect": {
+            "customer": "Om Sai Traders",
+            "amount": 105500,
+            "date": "2026-10-22",
+            "ref": null
+          }
+        },
+        {
+          "line": 9,
+          "kind": "paid",
+          "written": "Gopal Namkeen — 450 paid",
+          "amount": 450,
+          "expect": "skip"
+        },
+        {
+          "line": 10,
+          "kind": "due",
+          "written": "24 Oct — Sharma Kirana — Bill 120 — 2,200/-",
+          "expect": {
+            "customer": "Sharma Kirana",
+            "amount": 2200,
+            "date": "2026-10-24",
+            "ref": "120"
+          }
+        },
+        {
+          "line": 11,
+          "kind": "due",
+          "written": "25 Oct — Gupta Kirana — 1,760=",
+          "expect": {
+            "customer": "Gupta Kirana",
+            "amount": 1760,
+            "date": "2026-10-25",
+            "ref": null
+          }
+        },
+        {
+          "line": 12,
+          "kind": "total",
+          "written": "Total = 1,39,920",
+          "amount": 139920,
+          "expect": "skip"
+        }
+      ]
+    },
+    {
+      "id": "p5-hindi-digits-shadow",
+      "photo": "p5-hindi-digits-shadow.jpg",
+      "headings": [
+        "अग्रवाल ब्रदर्स, इंदौर",
+        "उधार बही — अक्टूबर"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "kind": "due",
+          "written": "०३/१०/२६ | शर्मा जी | बिल २०१ | ४,५००/-",
+          "expect": {
+            "customer": "Sharma Kirana",
+            "ambiguous": true,
+            "amount": 4500,
+            "date": "2026-10-03",
+            "ref": "201"
+          }
+        },
+        {
+          "line": 2,
+          "kind": "due",
+          "written": "०४/१०/२६ | बंसल ब्रदर्स | २०४ | १२,०००=",
+          "expect": {
+            "customer": "Bansal Brothers",
+            "amount": 12000,
+            "date": "2026-10-04",
+            "ref": "204"
+          }
+        },
+        {
+          "line": 3,
+          "kind": "due",
+          "written": "०६/१०/२६ | जैन प्रोविजन स्टोर | २०७ | ३,३३०/-",
+          "expect": {
+            "customer": "Jain Provision Store",
+            "amount": 3330,
+            "date": "2026-10-06",
+            "ref": "207"
+          }
+        },
+        {
+          "line": 4,
+          "kind": "struck",
+          "written": "०७/१०/२६ | पवन किराना | २०९ | ५५०",
+          "amount": 550,
+          "expect": "skip"
+        },
+        {
+          "line": 5,
+          "kind": "due",
+          "written": "०९/१०/२६ | रमेश किराना | २११ | ६,७८०/-",
+          "expect": {
+            "customer": "Ramesh Kirana Store",
+            "amount": 6780,
+            "date": "2026-10-09",
+            "ref": "211"
+          }
+        },
+        {
+          "line": 6,
+          "kind": "due",
+          "written": "११/१०/२६ | खंडेलवाल एंड संस | २१४ | ९,९९०/-",
+          "expect": {
+            "customer": "Khandelwal & Sons",
+            "amount": 9990,
+            "date": "2026-10-11",
+            "ref": "214"
+          }
+        },
+        {
+          "line": 7,
+          "kind": "due",
+          "written": "१३/१०/२६ | वर्मा जनरल स्टोर | २१७ | ८००",
+          "expect": {
+            "customer": "Verma General Store",
+            "amount": 800,
+            "date": "2026-10-13",
+            "ref": "217"
+          }
+        },
+        {
+          "line": 8,
+          "kind": "due",
+          "written": "१५/१०/२६ | नरेश ट्रेडर्स | २२० | ७,२५०/-",
+          "expect": {
+            "customer": null,
+            "amount": 7250,
+            "date": "2026-10-15",
+            "ref": "220"
+          }
+        },
+        {
+          "line": 9,
+          "kind": "due",
+          "written": "१८/१०/२६ | ओम साई ट्रेडर्स | २२३ | १,१५,०००/-",
+          "expect": {
+            "customer": "Om Sai Traders",
+            "amount": 115000,
+            "date": "2026-10-18",
+            "ref": "223"
+          }
+        },
+        {
+          "line": 10,
+          "kind": "due",
+          "written": "२०/१०/२६ | दीपक स्टोर्स | २२६ | २,२२५",
+          "expect": {
+            "customer": "Deepak Stores",
+            "amount": 2225,
+            "date": "2026-10-20",
+            "ref": "226"
+          }
+        },
+        {
+          "line": 11,
+          "kind": "total",
+          "written": "कुल | १,६२,४२५",
+          "amount": 162425,
+          "expect": "skip"
+        }
+      ]
+    },
+    {
+      "id": "p6-baki-list-mixed",
+      "photo": "p6-baki-list-mixed.jpg",
+      "headings": [
+        "Baki List — 29/10/26",
+        "ग्राहक बाकी"
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "kind": "due",
+          "written": "1-10-2026 | Deepak Stores | B-45 | 2,750/-",
+          "expect": {
+            "customer": "Deepak Stores",
+            "amount": 2750,
+            "date": "2026-10-01",
+            "ref": "B-45"
+          }
+        },
+        {
+          "line": 2,
+          "kind": "due",
+          "written": "3-10-2026 | Mohan Lal Aggarwal | B-47 | 4,060=",
+          "expect": {
+            "customer": "Mohan Lal Agarwal",
+            "amount": 4060,
+            "date": "2026-10-03",
+            "ref": "B-47"
+          }
+        },
+        {
+          "line": 3,
+          "kind": "due",
+          "written": "5-10-2026 | Suresh Gen. Store | B-49 | Rs 1,999",
+          "expect": {
+            "customer": "Suresh General Store",
+            "amount": 1999,
+            "date": "2026-10-05",
+            "ref": "B-49"
+          }
+        },
+        {
+          "line": 4,
+          "kind": "due",
+          "written": "6-10-2026 | Pooja General Store | B-50 | 880/-",
+          "expect": {
+            "customer": "Pooja General Store",
+            "amount": 880,
+            "date": "2026-10-06",
+            "ref": "B-50"
+          }
+        },
+        {
+          "line": 5,
+          "kind": "payment",
+          "written": "8-10-2026 | Ram Traders | जमा | 5,000/-",
+          "amount": 5000,
+          "expect": "skip"
+        },
+        {
+          "line": 6,
+          "kind": "due",
+          "written": "10-10-2026 | Mahaveer Trading | B-53 | 15,600/-",
+          "expect": {
+            "customer": "Mahavir Trading Co.",
+            "amount": 15600,
+            "date": "2026-10-10",
+            "ref": "B-53"
+          }
+        },
+        {
+          "line": 7,
+          "kind": "due",
+          "written": "12-10-2026 | Laxmi Provision | B-55 | 2,345/-",
+          "expect": {
+            "customer": "Laxmi Provision",
+            "amount": 2345,
+            "date": "2026-10-12",
+            "ref": "B-55"
+          }
+        },
+        {
+          "line": 8,
+          "kind": "struck",
+          "written": "13-10-2026 | Kamal Hardware | B-56 | 3,000",
+          "amount": 3000,
+          "expect": "skip"
+        },
+        {
+          "line": 9,
+          "kind": "due",
+          "written": "15-10-2026 | Sunil Electricals | B-58 | 6,500=",
+          "expect": {
+            "customer": null,
+            "amount": 6500,
+            "date": "2026-10-15",
+            "ref": "B-58"
+          }
+        },
+        {
+          "line": 10,
+          "kind": "due",
+          "written": "17-10-2026 | Gupta General Store | B-60 | 10,250/-",
+          "expect": {
+            "customer": "Gupta General Store",
+            "amount": 10250,
+            "date": "2026-10-17",
+            "ref": "B-60"
+          }
+        },
+        {
+          "line": 11,
+          "kind": "paid",
+          "written": "19-10-2026 | Dinesh Dairy | B-62 | 7,140/- ✓",
+          "amount": 7140,
+          "expect": "skip"
+        },
+        {
+          "line": 12,
+          "kind": "total",
+          "written": "c/f Total | 59,524/-",
+          "amount": 59524,
+          "expect": "skip"
+        }
+      ]
+    }
+  ]
+}

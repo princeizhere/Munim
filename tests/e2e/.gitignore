@@ -1,0 +1,13 @@
+# The root .gitignore drops any package.json; this one belongs here.
+!package.json
+node_modules/
+.vite-cache*/
+results/
+shots/
+run/*.log
+# A check's output, saved while running it (node cNN-….mjs > run/cNN.out).
+run/*.out
+run/*.pid
+# Random JWT secret and admin password made by run/start-server.sh, this machine only.
+run/secrets.json
+run/*.jar

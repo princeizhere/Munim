@@ -1,0 +1,31 @@
+{
+ "about": "imports/universal/windows-1252-semicolon.csv: a European export (semicolons, 1.250,00).",
+ "match": [
+  "Café Rao",
+  "Müller Exports"
+ ],
+ "answers": {
+  "CUSTOMERS": {
+   "doc_kind": "party_list",
+   "headings_seen": [
+    "Name",
+    "City",
+    "Balance"
+   ],
+   "rows": [
+    {
+     "name": "Café Rao",
+     "city": "Pune",
+     "balance": 1250.0,
+     "text": "Café Rao Pune 1.250,00"
+    },
+    {
+     "name": "Müller Exports",
+     "city": "Surat",
+     "balance": 300.0,
+     "text": "Müller Exports Surat € 300,00"
+    }
+   ]
+  }
+ }
+}

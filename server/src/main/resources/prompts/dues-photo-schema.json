@@ -1,0 +1,57 @@
+{
+  "name": "dues_photo",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "lines": {
+        "type": "array",
+        "description": "One element per bill or entry a customer still owes on, in the order written.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": ["string", "null"],
+              "description": "The customer's name exactly as written; null if it can't be read."
+            },
+            "name_english": {
+              "type": ["string", "null"],
+              "description": "The same name in English letters; null if the name is null."
+            },
+            "mobile": {
+              "type": ["string", "null"],
+              "description": "The customer's mobile number, digits only; null if none is written."
+            },
+            "reference": {
+              "type": ["string", "null"],
+              "description": "The bill number or reference as written; null if none."
+            },
+            "date": {
+              "type": ["string", "null"],
+              "description": "The bill date as YYYY-MM-DD (written day first in India); null if none or unclear."
+            },
+            "date_text": {
+              "type": ["string", "null"],
+              "description": "The date exactly as written; null if none."
+            },
+            "amount": {
+              "type": ["number", "null"],
+              "description": "Rupees still owed on this bill or entry; null if it can't be read."
+            },
+            "readable": {
+              "type": "boolean",
+              "description": "false if the name or the amount can't be made out with confidence."
+            },
+            "text": {
+              "type": "string",
+              "description": "The whole line as seen, with ? for unreadable characters."
+            }
+          },
+          "required": ["name", "name_english", "mobile", "reference", "date", "date_text", "amount", "readable", "text"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["lines"],
+    "additionalProperties": false
+  }
+}

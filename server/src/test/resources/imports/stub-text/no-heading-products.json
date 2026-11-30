@@ -1,0 +1,57 @@
+{
+ "about": "imports/universal/mapping/no-heading-products.xlsx: items and their stock, no heading row.",
+ "match": [
+  "Surf Excel 500g",
+  "Aashirvaad Atta 5kg"
+ ],
+ "answers": {
+  "PRODUCTS": {
+   "doc_kind": "stock_list",
+   "headings_seen": [],
+   "rows": [
+    {
+     "name": "Parle-G 50g",
+     "qty": 60,
+     "unit": "PC",
+     "text": "Parle-G 50g 60 PC"
+    },
+    {
+     "name": "Tata Namak 1kg",
+     "qty": 25,
+     "unit": "PC",
+     "text": "Tata Namak 1kg 25 PC"
+    },
+    {
+     "name": "Fortune Oil 1L",
+     "qty": 12,
+     "unit": "Nos",
+     "text": "Fortune Oil 1L 12 Nos"
+    },
+    {
+     "name": "Aashirvaad Atta 5kg",
+     "qty": 8,
+     "unit": "Bag",
+     "text": "Aashirvaad Atta 5kg 8 Bag"
+    },
+    {
+     "name": "Maggi Noodles 70g",
+     "qty": 48,
+     "unit": "PC",
+     "text": "Maggi Noodles 70g 48 PC"
+    },
+    {
+     "name": "Surf Excel 500g",
+     "qty": 20,
+     "unit": "PC",
+     "text": "Surf Excel 500g 20 PC"
+    },
+    {
+     "name": "Good Day 100g",
+     "qty": 24,
+     "unit": "PC",
+     "text": "Good Day 100g 24 PC"
+    }
+   ]
+  }
+ }
+}

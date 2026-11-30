@@ -1,0 +1,1272 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Geist', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Legacy tokens — kept so existing Tailwind utility classes on un-redesigned pages keep rendering. */
+  --color-surface: #faf9f7;
+  --color-surface-container: #f3f1ec;
+  --color-surface-container-low: #f7f5f1;
+  --color-surface-container-high: #ece9e2;
+  --color-surface-container-highest: #e3dfd6;
+  --color-surface-bright: #ffffff;
+
+  --color-primary: #d97757;
+  --color-primary-light: #e89478;
+  --color-primary-container: #f6dfd2;
+  --color-primary-fixed-dim: #e9bfa8;
+  --color-on-primary: #ffffff;
+
+  --color-on-surface: #29261b;
+  --color-on-surface-variant: #56523f;
+  --color-outline: #797562;
+  --color-outline-variant: #c9c4b1;
+}
+
+:root {
+  --bg: oklch(98.5% 0.006 75);
+  --surface: oklch(100% 0 0);
+  --surface-2: oklch(96.5% 0.008 75);
+  --surface-3: oklch(93.5% 0.012 75);
+  --ink: oklch(22% 0.012 60);
+  --ink-2: oklch(38% 0.012 60);
+  --ink-3: oklch(56% 0.012 60);
+  --ink-4: oklch(72% 0.010 60);
+  --line: oklch(22% 0.012 60 / 0.08);
+  --line-2: oklch(22% 0.012 60 / 0.14);
+  --hover: oklch(22% 0.012 60 / 0.04);
+
+  --accent: oklch(70% 0.17 55);
+  --accent-2: oklch(64% 0.14 55);
+  --accent-soft: oklch(94% 0.04 65);
+  --teal: oklch(58% 0.09 195);
+
+  --ok: oklch(60% 0.13 155);
+  --ok-soft: oklch(94% 0.04 155);
+  --warn: oklch(72% 0.15 75);
+  --warn-soft: oklch(95% 0.05 80);
+  --danger: oklch(60% 0.20 25);
+  --danger-soft: oklch(95% 0.04 25);
+  --info: oklch(60% 0.13 245);
+  --info-soft: oklch(95% 0.03 245);
+
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+
+  --shadow-1: 0 1px 0 var(--line), 0 1px 2px oklch(22% 0.012 60 / 0.04);
+  --shadow-2: 0 1px 0 var(--line), 0 8px 24px -12px oklch(22% 0.012 60 / 0.10);
+  --shadow-3: 0 0 0 1px var(--line), 0 24px 48px -16px oklch(22% 0.012 60 / 0.18);
+}
+
+* { box-sizing: border-box; }
+/* Lock the document to the viewport so the browser can't rubber-band /
+   scroll-drag the whole page above or below the visible area. The .main
+   panel handles its own scrolling internally. */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+/* These element resets MUST stay inside @layer base. Tailwind v4 (`@import
+   "tailwindcss"`) puts all utilities in cascade layers, and unlayered CSS wins
+   over layered CSS at any specificity — so an unlayered `button { background:
+   none; padding: 0 }` silently kills background and padding utilities on
+   every button. */
+@layer base {
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; padding: 0; }
+  input, select, textarea { font-family: inherit; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Keep password-manager autofill on-theme instead of Chrome's blue wash. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-surface-container-low) inset;
+    -webkit-text-fill-color: var(--ink);
+    caret-color: var(--ink);
+  }
+
+  /* No focus ring anywhere, not even Chrome's own (owner, 16 Nov 2026). Inside the base layer, so a
+     component's own focus style (a text box's soft glow) still shows. */
+  :focus, :focus-visible { outline: none; }
+}
+/* Skeleton paint primitive. Deliberately NOT a layout component — each page
+   composes its own skeleton that mirrors that page's real element structure.
+   `.sk` only supplies the grey block + shimmer; size/position come from the
+   utility classes copied off the real element it stands in for. */
+.sk {
+  position: relative;
+  overflow: hidden;
+  background: #ece9e2;
+  border-radius: 8px;
+}
+.sk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  animation: sk-shimmer 1.4s infinite;
+}
+.sk-circle { border-radius: 9999px; }
+@keyframes sk-shimmer {
+  100% { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk::after { animation: none; }
+}
+
+/* ReadingProgress: the bar filling while a photo or scanned PDF is read, a sheen sliding over it. */
+.read-bar {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary));
+  transition: width 0.35s ease-out;
+}
+.read-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: sk-shimmer 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .read-bar { transition: none; }
+  .read-bar::after { animation: none; }
+}
+
+.mono, .num { font-family: var(--font-mono); font-feature-settings: 'tnum', 'ss01'; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-3); }
+
+/* App shell — fixed to the viewport. .main is the only thing that scrolls. */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w, 240px) 1fr;
+  height: 100vh;
+  overflow: hidden;
+  transition: grid-template-columns 0.22s cubic-bezier(.32,.72,0,1);
+}
+.app.collapsed { --sidebar-w: 64px; }
+
+/* On tablet & mobile the sidebar slides over content as a drawer, so the
+   grid collapses to a single column and the sidebar leaves the document flow. */
+@media (max-width: 1023px) {
+  .app,
+  .app.collapsed {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  /* Lift the sidebar's stacking context above .main's positioned content so the
+     .sidebar-handle, which overhangs into the main column to straddle the right
+     border, isn't painted over by page content. Stays below modals (50) and
+     dropdowns (60). The mobile drawer rule below raises this to 50. */
+  z-index: 40;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  /* overflow visible so the .sidebar-handle (positioned at right: -11px) isn't clipped.
+     Nav scrolling is handled by .nav's own overflow-y: auto. */
+  overflow: visible;
+  /* Row rhythm: 7 + 20px line + 7 = 34px rows, so the Owner's full menu (18 items)
+     fits a laptop screen without scrolling. Shorter screens and the drawer change it below. */
+  --nav-row-pad: 7px;
+}
+.sidebar.collapsed .nav-item { justify-content: center; padding: var(--nav-row-pad, 7px) 0; }
+.sidebar.collapsed .nav-badge { display: none; }
+
+/* Mobile drawer mode: position the sidebar off-canvas and slide it in
+   when the parent .app receives the `.drawer-open` modifier. The
+   sidebar-handle is hidden — mobile uses the topbar hamburger to toggle. */
+@media (max-width: 1023px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: 260px;
+    max-width: 80vw;
+    transform: translateX(-100%);
+    transition: transform 0.24s cubic-bezier(.32,.72,0,1);
+    box-shadow: 0 8px 24px -12px rgba(0,0,0,0.18);
+    /* Touch: 10 + 20 + 10 = 40px rows. */
+    --nav-row-pad: 10px;
+  }
+  .app.drawer-open .sidebar {
+    transform: translateX(0);
+  }
+  .sidebar-handle { display: none !important; }
+}
+
+/* Backdrop shown under the mobile drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(41, 38, 27, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 45;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.app.drawer-open .drawer-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (min-width: 1024px) {
+  .drawer-backdrop { display: none !important; }
+}
+
+.sidebar-handle {
+  position: absolute;
+  top: 64px;
+  right: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink-3);
+  z-index: 20;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  opacity: 0;
+  transform: translateX(-2px);
+  transition: opacity 0.15s, transform 0.15s, color 0.15s, background 0.15s, border-color 0.15s;
+}
+.sidebar:hover .sidebar-handle,
+.sidebar.collapsed .sidebar-handle,
+.sidebar-handle:focus-visible { opacity: 1; transform: translateX(0); }
+.sidebar-handle:hover { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;            /* match .topbar height so both rails align */
+  padding: 0 22px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+/* Munim's logo: the tile (tile-small.svg, the 32 px-and-below version of tile.svg). */
+.brand-mark {
+  width: 30px; height: 30px;
+  flex-shrink: 0;
+  background: url('/tile-small.svg') center / 100% 100% no-repeat;
+}
+.brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.brand-sub {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+.nav {
+  flex: 1;
+  /* 16px + the first heading's own 12px: 28px of air from the logo's line to "WORKSPACE". */
+  padding: 16px 12px 8px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.nav-section {
+  font-size: 10px;
+  line-height: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  padding: 12px 12px 4px;
+  font-weight: 600;
+}
+/* A little more air above Catalog, Operations… (not the first heading), so each group reads as closed. */
+.nav > div + div > .nav-section { margin-top: 6px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--nav-row-pad, 7px) 10px;
+  line-height: 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+  position: relative;
+  text-align: left;
+  width: 100%;
+}
+.nav-item:hover { background: var(--hover); color: var(--ink); }
+.nav-item[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.nav-item[aria-current="page"] .nav-icon { color: var(--accent); }
+.nav-icon { width: 16px; height: 16px; flex-shrink: 0; color: var(--ink-3); }
+.nav-item:hover .nav-icon { color: var(--ink-2); }
+/* When the active item is hovered, keep its dark background, light text, and
+   accent-colored icon — without these, the generic :hover rules above would
+   wash out the active state. Declared last so they win on equal specificity. */
+.nav-item[aria-current="page"]:hover { background: var(--ink); color: var(--bg); }
+.nav-item[aria-current="page"]:hover .nav-icon { color: var(--accent); }
+/* No orange focus ring on the sidebar's links (owner, 16 Nov 2026): Chrome draws it after a click too.
+   The keyboard still shows where it is: the hover colour (the open page keeps its dark fill). */
+.nav-item:focus-visible { outline: none; }
+.nav-item:not([aria-current="page"]):focus-visible { background: var(--hover); color: var(--ink); }
+.nav-badge {
+  margin-left: auto;
+  font-size: 10px;
+  line-height: 15px;       /* not the row's 20px: the pill stays 17px tall */
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+}
+.nav-item[aria-current="page"] .nav-badge { background: var(--accent); color: var(--ink); }
+
+.sidebar-foot { padding: 8px 12px; border-top: 1px solid var(--line); }
+
+/* Shorter laptop screens (883px of page or less; the full 34px-row menu needs 884px): 32px rows
+   and slightly tighter headings, with 18 + 10 = 28px of air under the logo's line (830px menu). */
+@media (min-width: 1024px) and (max-height: 883px) {
+  .sidebar { --nav-row-pad: 6px; }
+  .nav { padding-top: 18px; padding-bottom: 6px; }
+  .nav-section { padding-top: 10px; padding-bottom: 3px; }
+  .sidebar-foot { padding-top: 6px; padding-bottom: 6px; }
+}
+/* Shorter still (Chrome on a 1440×900 MacBook, ~800px): less air under the logo and between groups (800px menu); below that the nav scrolls. */
+@media (min-width: 1024px) and (max-height: 829px) {
+  .nav { padding-top: 6px; }
+  .nav > div + div > .nav-section { margin-top: 0; }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  overflow-y: auto;     /* main panel is the scroll container */
+  overscroll-behavior: contain;
+}
+
+.topbar {
+  height: 64px;
+  min-height: 64px;     /* lock height — flex parent (.main) was shrinking it */
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(14px);
+  background: color-mix(in oklch, var(--surface) 85%, transparent);
+}
+
+@media (max-width: 1023px) {
+  .topbar { padding: 0 16px; gap: 10px; }
+}
+
+/* Mobile-only hamburger button surfaced via Tailwind by TopBar. */
+.topbar-hamburger {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: none;
+  place-items: center;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.topbar-hamburger:hover { background: var(--surface-2); color: var(--ink); }
+@media (max-width: 1023px) {
+  .topbar-hamburger { display: grid; }
+}
+
+/* App brand in the topbar — appears with the hamburger, when the sidebar is hidden. */
+.topbar-brand {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.topbar-brand .brand-mark { width: 26px; height: 26px; }
+@media (max-width: 1023px) {
+  .topbar-brand { display: flex; }
+}
+
+.search-input-wrap {
+  flex: 1;
+  max-width: 460px;
+  position: relative;
+}
+.search-input-wrap input {
+  width: 100%;
+  height: 38px;
+  padding: 0 14px 0 38px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  outline: none;
+  font-size: 13px;
+  transition: border 0.15s, background 0.15s;
+}
+.search-input-wrap input:focus { border-color: var(--line-2); background: var(--surface); }
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-3);
+}
+.kbd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--line-2);
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  position: relative;
+  transition: background 0.15s;
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+.dot-indicator {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 5px 5px 12px;
+  border-radius: 12px;
+  border: 0;
+  background: transparent;
+}
+/* Only the clickable chip: with one firm it's a plain label. */
+button.user-chip:hover { background: var(--surface-2); }
+.user-chip .who { line-height: 1.15; text-align: right; }
+.user-chip .who .n { font-size: 12px; font-weight: 600; }
+.user-chip .who .r {
+  font-size: 10px;
+  color: var(--ink-3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@media (max-width: 640px) {
+  /* Phones: keep the shop name (and role) beside the logo, truncated if long. */
+  .user-chip { padding: 0; gap: 8px; min-width: 0; }
+  .user-chip .who { min-width: 0; max-width: 55vw; }
+  .user-chip .who .n,
+  .user-chip .who .r { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* Avatar */
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.avatar.sq { border-radius: 8px; }
+.avatar.lg { width: 44px; height: 44px; font-size: 13px; }
+.avatar.sm { width: 26px; height: 26px; font-size: 10px; }
+img.avatar-img { object-fit: cover; background: var(--surface-2); }
+
+/* Shop logo in the top bar chip */
+.user-chip .shop-logo {
+  width: 32px; height: 32px; border-radius: 8px; object-fit: contain; padding: 2px;
+  background: var(--surface); border: 1px solid var(--line); flex-shrink: 0;
+}
+/* No logo yet: same peach tile + first letter as the Settings card */
+.user-chip .shop-logo-empty {
+  display: grid; place-items: center; padding: 0;
+  background: var(--color-primary-container); border-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  color: var(--color-primary); font-size: 14px; font-weight: 700;
+}
+
+/* ── Firm switcher (top bar) ─────────────────────────────────────────────── */
+.firm-switcher { position: relative; min-width: 0; }
+.firm-chevron { color: var(--ink-3); flex-shrink: 0; margin-left: -4px; }
+.firm-menu-backdrop { position: fixed; inset: 0; z-index: 49; }
+.firm-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 50;
+  width: 300px; max-height: min(70vh, 520px); display: flex; flex-direction: column;
+  background: var(--surface); border-radius: var(--r-xl, 16px); box-shadow: var(--shadow-3);
+  overflow: hidden; animation: fadeIn 0.14s ease-out;
+}
+.firm-menu-title {
+  padding: 14px 16px 6px; font-size: 11px; font-weight: 600; color: var(--ink-3);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.firm-menu-list { overflow-y: auto; padding: 0 6px 6px; }
+.firm-row {
+  width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 10px;
+  border: 0; border-radius: 12px; background: transparent; text-align: left; cursor: pointer;
+}
+.firm-row:hover:not(:disabled) { background: var(--surface-2); }
+.firm-row.selected { background: var(--accent-soft); }
+.firm-row.disabled { cursor: default; }
+.firm-row.disabled .shop-logo, .firm-row.disabled .firm-row-name { opacity: 0.55; }
+.firm-row .shop-logo {
+  width: 32px; height: 32px; border-radius: 8px; object-fit: contain; padding: 2px;
+  background: var(--surface); border: 1px solid var(--line); flex-shrink: 0;
+}
+.firm-row .shop-logo-empty {
+  display: grid; place-items: center; padding: 0;
+  background: var(--color-primary-container); border-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  color: var(--color-primary); font-size: 14px; font-weight: 700;
+}
+.firm-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.firm-row-name { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.firm-row-meta { font-size: 11px; color: var(--ink-3); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.firm-badge {
+  font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--ink-2);
+}
+.firm-row-check { color: var(--color-primary); flex-shrink: 0; }
+/* On phones the list opens as a sheet from the bottom (rendered at page level). */
+.firm-menu-backdrop.sheet {
+  background: rgba(41, 38, 27, 0.35); z-index: 59;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.firm-menu.sheet {
+  position: fixed; left: 0; right: 0; top: auto; bottom: 0; width: auto; z-index: 60;
+  border-radius: 20px 20px 0 0; max-height: 75vh; padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Shown while switching firms: pages are unmounted until the new firm is loaded. */
+.firm-switching { display: grid; place-items: center; min-height: 50vh; color: var(--ink-3); font-size: 13px; gap: 10px; }
+
+/* Page */
+.page {
+  padding: 28px 32px 80px;
+  max-width: 1480px;
+  width: 100%;
+  margin: 0 auto;
+}
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.page-title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.page-sub {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin: 4px 0 0;
+}
+
+@media (max-width: 1023px) {
+  .page { padding: 20px 20px 60px; }
+}
+@media (max-width: 640px) {
+  .page { padding: 16px 14px 56px; }
+  .page-title { font-size: 22px; }
+  .page-head { flex-direction: column; align-items: stretch; gap: 12px; }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface-2); border-color: var(--line-2); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary:hover { background: oklch(from var(--ink) calc(l + 0.06) c h); }
+.btn.accent { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.btn.accent:hover { background: var(--accent-2); border-color: var(--accent-2); color: white; }
+.btn.danger { color: var(--danger); border-color: var(--line); }
+.btn.ghost { border-color: transparent; }
+.btn.sm { padding: 6px 10px; font-size: 12px; }
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  position: relative;
+}
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 22px 14px;
+  gap: 16px;
+}
+.card-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+.card-sub { font-size: 12px; color: var(--ink-3); margin: 2px 0 0; }
+.card-body { padding: 0 22px 22px; }
+
+/* KPI */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.kpi-row.k4 { grid-template-columns: repeat(4, 1fr); }
+.kpi-row.k3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1023px) {
+  .kpi-row { grid-template-columns: repeat(3, 1fr); }
+  .kpi-row.k4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .kpi-row,
+  .kpi-row.k4,
+  .kpi-row.k3 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
+
+.kpi {
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.kpi:hover { transform: translateY(-1px); box-shadow: var(--shadow-2); }
+.kpi.dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.kpi.dark .kpi-icon { background: oklch(96% 0.005 70 / 0.1); color: var(--accent); }
+.kpi.dark .kpi-label { color: oklch(96% 0.005 70 / 0.6); }
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.kpi-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+}
+.kpi-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.kpi-value {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-feature-settings: 'tnum', 'ss01';
+}
+.kpi-value .cur { font-size: 13px; color: var(--ink-3); margin-right: 2px; font-weight: 500; }
+.kpi-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.kpi-trend.up { color: var(--ok); }
+.kpi-trend.down { color: var(--danger); }
+
+/* Pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.pill .d { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.pill.ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+.pill.warn { color: oklch(50% 0.15 75); background: var(--warn-soft); border-color: transparent; }
+.pill.danger { color: var(--danger); background: var(--danger-soft); border-color: transparent; }
+.pill.info { color: var(--info); background: var(--info-soft); border-color: transparent; }
+.pill.neutral { color: var(--ink-2); background: var(--surface-2); border-color: transparent; }
+.pill.accent { color: var(--accent-2); background: var(--accent-soft); border-color: transparent; }
+
+/* Table */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table thead th {
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 600;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.table tbody tr { transition: background 0.12s; }
+.table tbody tr:hover { background: var(--hover); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table .right { text-align: right; }
+.table .num { font-feature-settings: 'tnum', 'ss01'; }
+.table .cust { display: flex; align-items: center; gap: 10px; }
+.table .cust .n { font-weight: 500; color: var(--ink); }
+.table .cust .meta { font-size: 11px; color: var(--ink-3); }
+
+/* Generic responsive helper for the inline grid-style "tables" used across
+   pages — pages opt-in by adding `.data-table` to the table card wrapper,
+   then on screens narrower than 1024px the wrapper becomes horizontally
+   scrollable and the inner grid keeps a minimum width so columns stay
+   readable instead of collapsing to unreadable widths. */
+.data-table {
+  overflow: hidden;
+}
+.data-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.data-table-scroll > * {
+  min-width: 720px;
+}
+
+/* Segmented control */
+.seg {
+  display: inline-flex;
+  background: var(--surface-2);
+  border-radius: 9px;
+  padding: 3px;
+}
+.seg button {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  transition: all 0.15s;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+.seg button:hover:not([aria-pressed="true"]) { color: var(--ink); }
+
+/* Bars chart */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 200px;
+}
+.bars > .b {
+  flex: 1;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%);
+  border-radius: 6px 6px 2px 2px;
+  position: relative;
+  transition: opacity 0.15s;
+  min-width: 8px;
+  cursor: pointer;
+}
+.bars > .b:hover { opacity: 0.85; }
+.bars > .b.muted { background: var(--surface-3); }
+
+/* Bar (progress) */
+.bar {
+  position: relative;
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bar > i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: 999px;
+}
+.bar.warn > i { background: var(--warn); }
+.bar.accent > i { background: var(--accent); }
+
+/* Voice fab */
+.voice-fab {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  z-index: 30;
+  box-shadow: 0 12px 32px -12px oklch(22% 0.012 60 / 0.4), 0 0 0 1px var(--line);
+  transition: transform 0.2s;
+}
+.voice-fab:hover { transform: scale(1.05); }
+.voice-fab.live { background: var(--accent); color: var(--ink); }
+.voice-fab.live::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: pulse 1.6s ease-out infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@media (max-width: 640px) {
+  .voice-fab { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+}
+
+/* Voice panel */
+.voice-panel {
+  position: fixed;
+  right: 28px;
+  bottom: 100px;
+  width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-3);
+  z-index: 35;
+  overflow: hidden;
+}
+.voice-head {
+  padding: 18px 20px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.voice-mic {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 640px) {
+  .voice-panel { right: 12px; left: 12px; bottom: 80px; width: auto; }
+}
+
+/* CSS-only hover tooltip. Add `data-tooltip="Edit"` to any element. */
+[data-tooltip] {
+  position: relative;
+}
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(2px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  /* Not drawn at all until hovered: a hidden tooltip still takes up room, and one near a
+     table's right edge was making the whole table scroll sideways. */
+  display: none;
+  z-index: 50;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+  display: block;
+  transform: translateX(-50%) translateY(0);
+  animation: tooltip-in 0.15s ease-out;
+}
+@keyframes tooltip-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(2px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+/* `data-tooltip-align="end"`: for the last icon in a row, the label opens to the left
+   from the icon's right edge, so a table card's edge doesn't cut it off. */
+[data-tooltip][data-tooltip-align='end']::after {
+  left: auto;
+  right: 0;
+  transform: translateY(2px);
+}
+[data-tooltip][data-tooltip-align='end']:hover::after,
+[data-tooltip][data-tooltip-align='end']:focus-visible::after {
+  transform: translateY(0);
+  animation-name: tooltip-in-end;
+}
+@keyframes tooltip-in-end {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Hide CSS tooltips on touch-only viewports so they don't get stuck open
+   when a user taps a button. The button still has aria-label/title for a11y. */
+@media (hover: none) {
+  [data-tooltip]::after { display: none !important; }
+  button[data-tooltip] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+}
+/* On touch screens a long press shows the label instead (lib/touchTooltips.ts adds .tip-on). */
+[data-tooltip].tip-on::after {
+  display: block !important;
+  transform: translateX(-50%) translateY(0);
+  animation: tooltip-in 0.15s ease-out;
+}
+[data-tooltip][data-tooltip-align='end'].tip-on::after {
+  transform: translateY(0);
+  animation-name: tooltip-in-end;
+}
+
+/* Login shell — two-column on lg+, single column on mobile.
+   We let the body unlock its overflow on these pages so the form can
+   scroll naturally on short viewports. */
+.login-shell {
+  min-height: 100vh;
+  height: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow-y: auto;
+}
+.login-form-wrap {
+  display: grid;
+  place-items: center;
+  padding: 48px;
+  background: var(--bg);
+}
+@media (max-width: 1023px) {
+  .login-shell { grid-template-columns: 1fr; }
+  .login-pitch { display: none !important; }
+  .login-form-wrap { padding: 24px 20px; }
+}
+
+/* Allow vertical scroll on the login route — body is locked elsewhere. */
+body:has(.login-shell) {
+  overflow-y: auto;
+  height: auto;
+}
+
+/* The landing page and shops' public online catalogues scroll with the window
+   like a normal web page, so phones get address-bar collapse, pull-to-refresh
+   and Back-button scroll restore. */
+html:has(.lp-root),
+body:has(.lp-root),
+html:has(.catalogue-root),
+body:has(.catalogue-root) {
+  height: auto;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+html:has(.lp-root) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.lp-root) { scroll-behavior: auto; }
+}
+
+/* Misc */
+.label-tiny {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.muted { color: var(--ink-3); }
+.tiny { font-size: 11px; }
+.fade-in { animation: fadeIn 0.3s ease-out; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Toasts (ToastContext). Each slides in from the right (from the top on phones). Closing fades it
+   while its row folds up, so the ones below slide into place. The bar along the bottom shrinks over
+   the toast's time; the toast pauses it (animation-play-state) while it's hovered, touched or focused. */
+.toast-slot {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: toast-in 0.35s cubic-bezier(0.21, 1.02, 0.73, 1);
+}
+.toast-slot-inner { min-height: 0; padding-bottom: 8px; }
+.toast-slot[data-leaving] { animation: toast-out 0.2s ease-in forwards; }
+.toast-slot[data-leaving] .toast-slot-inner { overflow: hidden; }
+.toast-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  transform-origin: left;
+  animation: toast-time linear forwards;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(calc(100% + 20px)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-out {
+  from { opacity: 1; grid-template-rows: 1fr; }
+  to { opacity: 0; grid-template-rows: 0fr; transform: translateX(24px); }
+}
+@keyframes toast-in-top {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-out-top {
+  from { opacity: 1; grid-template-rows: 1fr; }
+  to { opacity: 0; grid-template-rows: 0fr; transform: translateY(-8px); }
+}
+@keyframes toast-time {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+@media (max-width: 639px) {
+  .toast-slot { animation-name: toast-in-top; }
+  .toast-slot[data-leaving] { animation-name: toast-out-top; }
+}
+/* Reduced motion: no slide and no bar; a toast just appears and disappears (its time still runs). */
+@media (prefers-reduced-motion: reduce) {
+  .toast-slot { animation: none; }
+  .toast-slot[data-leaving] { display: none; }
+  .toast-bar { display: none; }
+}
+
+/* ── Platform admin console ─────────────────────────────────────────────── */
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(41, 38, 27, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.admin-modal {
+  width: 100%;
+  max-width: 480px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-3);
+  padding: 22px;
+  margin: auto;
+}
+.admin-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.admin-modal-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.admin-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.admin-input:focus { border-color: var(--ink-3); }
+@media (max-width: 900px) {
+  .admin-two-col { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 1100px) {
+  .admin-plan-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 680px) {
+  .admin-plan-grid { grid-template-columns: 1fr !important; }
+}
+
+/* Page toolbars (search + action buttons) on phones: the search bar takes its
+   own row and the buttons sit in an even grid (grid-cols-2 / grid-cols-3 set
+   per page). Buttons use inline styles, so the overrides need !important. */
+@media (max-width: 639px) {
+  .mobile-toolbar button {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    padding: 10px 8px !important;
+    font-size: 12px !important;
+    gap: 6px !important;
+    white-space: normal !important;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .mobile-toolbar button svg { flex-shrink: 0; }
+  /* Three buttons with longer labels in one row (Purchases: "Record Purchase"): less side
+     padding and gap, and the label never wraps. */
+  .mobile-toolbar.mobile-toolbar-tight button {
+    padding: 10px 3px !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+  }
+}
+/* Narrow phones (360 px wide, like the Galaxy A55): three buttons in a row only fit "All Categories" or
+   "Bulk Import" on one line with slightly smaller text, icons and gaps; a label never wraps onto two
+   lines (owner, 16 Nov 2026). */
+@media (max-width: 400px) {
+  .mobile-toolbar { column-gap: 6px; }
+  .mobile-toolbar button {
+    padding: 10px 2px !important;
+    gap: 3px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+    overflow: hidden;
+  }
+  .mobile-toolbar button svg { width: 12px; height: 12px; }
+}
+
+/* Table footers ("Per page" + Previous / Next) on phones: one line, never wrapped.
+   The label is shortened to "Per page:" in the markup; Previous / Next get a little
+   less padding. They use inline styles, so the overrides need !important. */
+@media (max-width: 639px) {
+  .table-pager { flex-wrap: nowrap; }
+  .table-pager button:not([aria-haspopup]) {
+    padding: 8px 10px !important;
+    gap: 4px !important;
+    font-size: 12.5px !important;
+  }
+}
+
+/* Order card actions (Pending Orders): equal-width buttons that fit a narrow card.
+   Buttons use inline styles, so the overrides need !important. */
+.order-card-actions > button {
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+  padding: 9px 8px !important;
+  font-size: 12.5px !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
+.order-card-actions > button svg { flex-shrink: 0; }
+
+/* Admin tables scroll sideways without showing a scrollbar (owner, 1 Nov 2026): trackpad swipe or
+   Shift + wheel still scroll them. */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Columns modal (components/ListColumns.tsx, 16 Nov 2026): hold ☰ and drag a column. The row lifts and
+   follows the pointer, the others slide out of the way, and it settles where it's let go. */
+@keyframes list-columns-pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+/* A modal in the middle of the screen on phones too (owner, 16 Nov 2026), never a sheet from the bottom. */
+.list-columns-card { animation: list-columns-pop 0.22s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.list-col-row { position: relative; background: #fff; transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.2s, background-color 0.2s, opacity 0.18s; }
+.list-col-row:hover { background: var(--color-surface-container-low, #f7f5f1); }
+.col-grip { width: 30px; height: 34px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px;
+  color: var(--color-outline, #797562); cursor: grab; touch-action: none; }
+.col-grip:hover:not(:disabled) { background: var(--color-surface-container-high, #ece9e2); color: var(--color-on-surface, #29261b); }
+.col-grip:disabled { opacity: 0.3; cursor: not-allowed; }
+.list-col-row.col-dragging { z-index: 5; transition: box-shadow 0.2s, background-color 0.2s; background: #fff; cursor: grabbing;
+  box-shadow: 0 14px 32px -10px rgba(41, 38, 27, 0.38), 0 0 0 1.5px color-mix(in oklab, #d97757 60%, transparent); }
+.list-col-row.col-dragging .col-grip { color: #d97757; background: var(--color-primary-container, #f6dfd2); }
+body.col-is-dragging, body.col-is-dragging * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+body.col-is-dragging .list-col-row:not(.col-dragging):hover { background: #fff; }
+@keyframes col-landed { from { background: var(--color-primary-container, #f6dfd2); } to { background: #fff; } }
+.list-col-row.col-landed { animation: col-landed 1s ease-out; }

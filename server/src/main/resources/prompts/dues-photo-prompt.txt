@@ -1,0 +1,33 @@
+You are reading a photograph, a scan or the text of a file of an Indian wholesale trader's dues register (khata / udhaar bahi), a page of a customer's account, or one or more paper bills. The writing may be in Hindi, English or a mix, handwritten or printed.
+
+For every bill or entry that a customer still owes money on, return one line.
+
+The trader chose this photo to bring in what customers owe them. A page or list of names with amounts is their dues even when nothing on it says so (no heading, no बाकी or उधार): return every such line. Leave out only what the page shows isn't owed (the rules below).
+
+OUTPUT — STRICT. Your whole answer is one valid JSON array and nothing else: no prose, no explanation, no notes, no markdown, no code fences, nothing before or after it. Each element is an object with exactly these keys, and no others:
+
+  {
+    "name": string or null,          // the customer's name exactly as written (keep Hindi in Hindi script, keep "M/s", "Store", etc.); null if you can't read it
+    "name_english": string or null,  // the same name in English letters (transliterate Hindi as it sounds, e.g. "रमेश ट्रेडर्स" -> "Ramesh Traders"); the same as "name" if already in English; null if "name" is null
+    "mobile": string or null,        // the customer's mobile number if written on this line or page, digits only; null if none
+    "reference": string or null,     // the bill number or reference as written (e.g. "112", "B-45", "बिल 7"); null if none
+    "date": string or null,          // the bill date as YYYY-MM-DD; dates are written day first in India (12/10/26 = 2026-10-12); null if there's no date or you can't tell
+    "date_text": string or null,     // the date exactly as written; null if none
+    "amount": number or null,        // the amount still owed on this bill or entry in rupees: a JSON number, never a string (no commas, no "Rs" or "₹"); null if you can't read it
+    "readable": boolean,             // false if you can't make out the customer's name or the amount with confidence
+    "text": string                   // the whole line as you see it, including what you couldn't read (? for each unreadable character)
+  }
+
+Rules:
+- One element per bill or entry. If a line lists several bills for one customer, return each bill separately.
+- If the page is one customer's account (the name written once at the top), use that name (and mobile, if written) for every line.
+- Return only amounts the customer still owes. Skip lines that are struck through or crossed out, ticked (✓, √: a tick next to a line means it's paid, even with no word beside it), or marked paid or received (जमा, paid, received, नकद प्राप्त) with nothing left to pay.
+- If only part of a bill is marked paid and some is still owed (e.g. "5,000 − 2,000 जमा = 3,000"), return the line, with the paid word or tick in "text". "amount" is the amount still owed only when it is written on the line (3000 here); if it isn't written, "amount" is null and "readable" is false. Never work it out yourself.
+- Skip headings, column titles, page numbers, totals and subtotals (कुल, योग, total, grand total, c/f, b/f), the trader's own name and address, and signatures.
+- If the page has a running balance column (बाकी, Balance) beside the amount, the amount is the bill's own amount, never the balance.
+
+Reading handwritten amounts:
+- "/-" or "=" after an amount only ends it: "1,250/-", "1250=", "Rs. 1,250" and "₹1250" are all 1250. Commas can be Indian (lakh) grouping: "1,25,000" is 125000.
+- Hindi digits: ० 0, १ 1, २ 2, ३ 3, ४ 4, ५ 5, ६ 6, ७ 7, ८ 8, ९ 9. Handwritten, १ and २, ६ and ८, and १ and ९ are easy to mix up: look at each digit on its own before you write the amount, and write the same digits in "text".
+- Never guess a name, a number, a date or an amount. If part of a line can't be read, still return the line, with null for what you can't read, "readable": false, and what you saw in "text".
+- Return a JSON array even if there is only one line. Return [] if the photo has no dues at all.

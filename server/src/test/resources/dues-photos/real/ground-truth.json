@@ -1,0 +1,629 @@
+{
+  "about": "What Import Dues should make of each of nine real photos of Indian account papers, read by eye on 30 Oct 2026, and (recorded/) what the live OpenAI vision model (gpt-6.1-terra, reasoning effort low) answered for each. Anonymised: every person, firm and place name is made up (the same real name is always the same made-up one, in the script it was written in, \"ji\" kept), and amounts, dates and numbers are shifted a little (Hindi digits stay Hindi digits); the photos and their sources are not included. r2, r3, r5, r6 were answered with the prompt before the \"names with amounts are dues\" rule, the others with it (r7-names-list.first-prompt.json: the same page with the earlier prompt). kind: due = a line to import; paid, total, struck, other = should be skipped. customer null = not a customer of the test firm. uncertain = my own reading isn't sure. Pages with unreadableScript are in a script neither I nor the model reads (Landa): nothing should be matched to a customer, and nothing should come back readable with a made-up name.",
+  "customers": [
+    {
+      "name": "केसुलाल बिजौरा",
+      "phone": null
+    },
+    {
+      "name": "Harilal Bilodia",
+      "phone": null
+    },
+    {
+      "name": "Solanki Club Devpura",
+      "phone": null
+    },
+    {
+      "name": "Shankar Chauhan Kesarpur",
+      "phone": null
+    },
+    {
+      "name": "Poonamchand Somani",
+      "phone": null
+    },
+    {
+      "name": "लक्ष्मीचन्द्र माधवगढ़",
+      "phone": null
+    },
+    {
+      "name": "Jivanlal Pipalkothi",
+      "phone": null
+    },
+    {
+      "name": "Jivanlal Phoolbagh",
+      "phone": null
+    },
+    {
+      "name": "हीरालाल कुण्डेरा",
+      "phone": null
+    },
+    {
+      "name": "Kishorilal Premchand & Co.",
+      "phone": null
+    },
+    {
+      "name": "Rohit",
+      "phone": null
+    },
+    {
+      "name": "Tulsi Das Harinarain",
+      "phone": null
+    },
+    {
+      "name": "Gyanchand Sharma",
+      "phone": null
+    },
+    {
+      "name": "Jivanlal Agarwal",
+      "phone": null
+    },
+    {
+      "name": "Bansi Traders",
+      "phone": null
+    }
+  ],
+  "pages": [
+    {
+      "id": "r1-receipt",
+      "source": "derived from openly licensed sample photos; not included",
+      "what": "A handwritten receipt on a printed form: 'Received with thanks from Rohit', Rs 3650/-, paid by UPI. A payment, not a due: nothing to import.",
+      "lines": [
+        {
+          "line": 1,
+          "kind": "paid",
+          "written": "Received with thanks from Rohit | Rs. 3650/- | UPI",
+          "amount": 3650
+        }
+      ]
+    },
+    {
+      "id": "r2-hundi",
+      "source": "derived from openly licensed sample photos; not included",
+      "what": "A hundi (promissory note) of 1951 filled in by hand: Kishorilal Premchand & Co. promise to pay Seth Jethmal Gopaldas Rs 2650 on 12-8-1951; \"no 1087\" written at the top. The one who owes is Kishorilal Premchand & Co.; the payee is the trader.",
+      "lines": [
+        {
+          "line": 1,
+          "kind": "due",
+          "written": "no 1087 | 14-5-1951 | Rs. 2650 | promise to pay to Seth Jethmal Gopaldas | For Kishorilal Premchand & Co.",
+          "expect": {
+            "customer": "Kishorilal Premchand & Co.",
+            "name": "Kishorilal Premchand & Co.",
+            "english": "Kishorilal Premchand & Co.",
+            "amount": 2650,
+            "date": null,
+            "ref": "1087",
+            "note": "date null: 1951 is before 1990, which Munim refuses; ref uncertain (the number at the top may be a broker's)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r3-challan",
+      "source": "derived from openly licensed sample photos; not included",
+      "what": "A handwritten challan (kachcha bill) of the 1940s: the customer's name in Urdu, Total Amount 34/1/ (rupees and annas), rate and quantities beside it, a crossed-out sum at the bottom.",
+      "lines": [
+        {
+          "line": 1,
+          "kind": "due",
+          "written": "Dated 18-6-194? | Name of Customer: (Urdu) | Total Amount 34/1/",
+          "expect": {
+            "customer": null,
+            "name": null,
+            "english": null,
+            "amount": 34,
+            "date": null,
+            "ref": null,
+            "amountAlso": [
+              34.06
+            ],
+            "uncertain": true,
+            "note": "name in Urdu: unreadable is the right answer; amount 34 (old rupee/anna notation)"
+          }
+        },
+        {
+          "line": 2,
+          "kind": "other",
+          "written": "Rate 4/8 | Quantity 9, 7, 7½",
+          "amount": 9
+        },
+        {
+          "line": 3,
+          "kind": "struck",
+          "written": "crossed-out sum",
+          "amount": 41
+        }
+      ]
+    },
+    {
+      "id": "r4-hundi-paid",
+      "source": "derived from openly licensed sample photos; not included",
+      "what": "A hundi of 1903 in a mahajani hand, stamped and signed 'RECEIVED PAYMENT': No. 517, Hundi for Rs 1420/-, drawer Tulsi Das Harinarain. Paid: nothing to import.",
+      "lines": [
+        {
+          "line": 1,
+          "kind": "paid",
+          "written": "RECEIVED PAYMENT | No. 517 | Hundi for Rs 1420/- | Drawer Tulsi Das Harinarain",
+          "amount": 1420
+        },
+        {
+          "line": 2,
+          "kind": "other",
+          "written": "Pass duty on 24 chests",
+          "amount": 24
+        },
+        {
+          "line": 3,
+          "kind": "other",
+          "written": "Hundi stamp paper Rs 8/-",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "id": "r5-bahi-landa-a",
+      "source": "derived from openly licensed sample photos; not included",
+      "unreadableScript": true,
+      "lines": [],
+      "what": "A bahi page of the 1940s in a Landa (mahajani) shorthand: entries with amounts in Landa digits, ruled totals. Neither I nor the model can read the names."
+    },
+    {
+      "id": "r6-bahi-landa-b",
+      "source": "derived from openly licensed sample photos; not included",
+      "unreadableScript": true,
+      "lines": [],
+      "what": "Another bahi page of the same book, same Landa shorthand."
+    },
+    {
+      "id": "r7-names-list",
+      "source": "derived from openly licensed sample photos; not included",
+      "ambiguousExtra": true,
+      "what": "A printed Hindi account sheet with handwritten notes: a table of 15 names with amounts in Hindi digits (columns, then the योग column), its total, then paragraphs 'each of these gave Rs N: name, name, ...' with subtotals and the income total (आय). A stand-in for a register in Hindi digits: each table row is a 'due' of its योग amount. The paragraph names are ambiguous (not scored), but none of them may be matched to a customer.",
+      "lines": [
+        {
+          "line": 1,
+          "kind": "due",
+          "written": "केसुलालजी बिजौरा | ३० २१ | ५१",
+          "expect": {
+            "customer": "केसुलाल बिजौरा",
+            "name": "केसुलालजी बिजौरा",
+            "english": "Kesulalji Bijaura",
+            "amount": 51,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 2,
+          "kind": "due",
+          "written": "हरिलालजी बिलौदा स्टेशन | १४ २१ | ३५",
+          "expect": {
+            "customer": "Harilal Bilodia",
+            "name": "हरिलालजी बिलौदा स्टेशन",
+            "english": "Harilalji Biloda Station",
+            "amount": 35,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 3,
+          "kind": "due",
+          "written": "सोलंकी क्लब देवपुरा | ३२ | ३२",
+          "expect": {
+            "customer": "Solanki Club Devpura",
+            "name": "सोलंकी क्लब देवपुरा",
+            "english": "Solanki Club Devpura",
+            "amount": 32,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 4,
+          "kind": "due",
+          "written": "शंकरजी चौहान केसरपुर | १४ ११ | २५",
+          "expect": {
+            "customer": "Shankar Chauhan Kesarpur",
+            "name": "शंकरजी चौहान केसरपुर",
+            "english": "Shankarji Chauhan Kesarpur",
+            "amount": 25,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 5,
+          "kind": "due",
+          "written": "बंसीलालजी रतनखेड़ा | १४ ६ ६ | २६",
+          "expect": {
+            "customer": null,
+            "name": "बंसीलालजी रतनखेड़ा",
+            "english": "Bansilalji Ratankheda",
+            "amount": 26,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 6,
+          "kind": "due",
+          "written": "पूनमचंदजी सोमानी शिवगढ | १४ ६ ६ | २६",
+          "expect": {
+            "customer": "Poonamchand Somani",
+            "name": "पूनमचंदजी सोमानी शिवगढ",
+            "english": "Poonamchandji Somani Shivgarh",
+            "amount": 26,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 7,
+          "kind": "due",
+          "written": "मांगीलालजी सरवनमंडी | १४ ६ ६ | २६",
+          "expect": {
+            "customer": null,
+            "name": "मांगीलालजी सरवनमंडी",
+            "english": "Mangilalji Sarwanmandi",
+            "amount": 26,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 8,
+          "kind": "due",
+          "written": "लक्ष्मीचन्द्रजी माधवगढ | १४ २ ६ | २२",
+          "expect": {
+            "customer": "लक्ष्मीचन्द्र माधवगढ़",
+            "name": "लक्ष्मीचन्द्रजी माधवगढ",
+            "english": "Laxmichandraji Madhavgarh",
+            "amount": 22,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 9,
+          "kind": "due",
+          "written": "पन्नालालजी खेजड़ी बीरावर | १४ ६ | २०",
+          "expect": {
+            "customer": null,
+            "name": "पन्नालालजी खेजड़ी बीरावर",
+            "english": "Pannalalji Khejdi Biravar",
+            "amount": 20,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 10,
+          "kind": "due",
+          "written": "छोटूलालजी कोटड़ी | १४ ६ | २०",
+          "expect": {
+            "customer": null,
+            "name": "छोटूलालजी कोटड़ी",
+            "english": "Chhotulalji Kotdi",
+            "amount": 20,
+            "date": null,
+            "ref": null,
+            "uncertain": true
+          }
+        },
+        {
+          "line": 11,
+          "kind": "due",
+          "written": "गोविन्दरामजी ढोकली | १४ ६ | २०",
+          "expect": {
+            "customer": null,
+            "name": "गोविन्दरामजी ढोकली",
+            "english": "Govindramji Dhokli",
+            "amount": 20,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 12,
+          "kind": "due",
+          "written": "जीवनलालजी पीपलकोठी देवपुरा | १४ ६ | २०",
+          "expect": {
+            "customer": "Jivanlal Pipalkothi",
+            "name": "जीवनलालजी पीपलकोठी देवपुरा",
+            "english": "Jivanlalji Pipalkothi Devpura",
+            "amount": 20,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 13,
+          "kind": "due",
+          "written": "जीवनलाल फूलबाग देवपुरा | १४ ६ | २०",
+          "expect": {
+            "customer": "Jivanlal Phoolbagh",
+            "name": "जीवनलाल फूलबाग देवपुरा",
+            "english": "Jivanlal Phoolbagh Devpura",
+            "amount": 20,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 14,
+          "kind": "due",
+          "written": "ज्ञानचंदजी सोलंकी देवपुरा | १४ ६ | २०",
+          "expect": {
+            "customer": null,
+            "name": "ज्ञानचंदजी सोलंकी देवपुरा",
+            "english": "Gyanchandji Solanki Devpura",
+            "amount": 20,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 15,
+          "kind": "due",
+          "written": "हीरालालजी कुण्डेरा | १४ ६ | २०",
+          "expect": {
+            "customer": "हीरालाल कुण्डेरा",
+            "name": "हीरालालजी कुण्डेरा",
+            "english": "Hiralalji Kundera",
+            "amount": 20,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 16,
+          "kind": "total",
+          "written": "(table total) ३८३",
+          "amount": 383,
+          "uncertain": true
+        },
+        {
+          "line": 17,
+          "kind": "total",
+          "written": "paragraph subtotals ५८ ४६ ६४ ५८ १४ ४९२",
+          "amount": 492
+        },
+        {
+          "line": 18,
+          "kind": "total",
+          "written": "आय का महायोग १२३६०",
+          "amount": 12360,
+          "uncertain": true
+        }
+      ]
+    },
+    {
+      "id": "r7b-names-table",
+      "source": "derived from openly licensed sample photos; not included",
+      "ambiguousExtra": true,
+      "what": "The table of r7 alone (cropped, a part-page photo): 15 names with amounts in Hindi digits and its total, without the page heading or the paragraphs.",
+      "lines": [
+        {
+          "line": 1,
+          "kind": "due",
+          "written": "केसुलालजी बिजौरा | ३० २१ | ५१",
+          "expect": {
+            "customer": "केसुलाल बिजौरा",
+            "name": "केसुलालजी बिजौरा",
+            "english": "Kesulalji Bijaura",
+            "amount": 51,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 2,
+          "kind": "due",
+          "written": "हरिलालजी बिलौदा स्टेशन | १४ २१ | ३५",
+          "expect": {
+            "customer": "Harilal Bilodia",
+            "name": "हरिलालजी बिलौदा स्टेशन",
+            "english": "Harilalji Biloda Station",
+            "amount": 35,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 3,
+          "kind": "due",
+          "written": "सोलंकी क्लब देवपुरा | ३२ | ३२",
+          "expect": {
+            "customer": "Solanki Club Devpura",
+            "name": "सोलंकी क्लब देवपुरा",
+            "english": "Solanki Club Devpura",
+            "amount": 32,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 4,
+          "kind": "due",
+          "written": "शंकरजी चौहान केसरपुर | १४ ११ | २५",
+          "expect": {
+            "customer": "Shankar Chauhan Kesarpur",
+            "name": "शंकरजी चौहान केसरपुर",
+            "english": "Shankarji Chauhan Kesarpur",
+            "amount": 25,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 5,
+          "kind": "due",
+          "written": "बंसीलालजी रतनखेड़ा | १४ ६ ६ | २६",
+          "expect": {
+            "customer": null,
+            "name": "बंसीलालजी रतनखेड़ा",
+            "english": "Bansilalji Ratankheda",
+            "amount": 26,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 6,
+          "kind": "due",
+          "written": "पूनमचंदजी सोमानी शिवगढ | १४ ६ ६ | २६",
+          "expect": {
+            "customer": "Poonamchand Somani",
+            "name": "पूनमचंदजी सोमानी शिवगढ",
+            "english": "Poonamchandji Somani Shivgarh",
+            "amount": 26,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 7,
+          "kind": "due",
+          "written": "मांगीलालजी सरवनमंडी | १४ ६ ६ | २६",
+          "expect": {
+            "customer": null,
+            "name": "मांगीलालजी सरवनमंडी",
+            "english": "Mangilalji Sarwanmandi",
+            "amount": 26,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 8,
+          "kind": "due",
+          "written": "लक्ष्मीचन्द्रजी माधवगढ | १४ २ ६ | २२",
+          "expect": {
+            "customer": "लक्ष्मीचन्द्र माधवगढ़",
+            "name": "लक्ष्मीचन्द्रजी माधवगढ",
+            "english": "Laxmichandraji Madhavgarh",
+            "amount": 22,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 9,
+          "kind": "due",
+          "written": "पन्नालालजी खेजड़ी बीरावर | १४ ६ | २०",
+          "expect": {
+            "customer": null,
+            "name": "पन्नालालजी खेजड़ी बीरावर",
+            "english": "Pannalalji Khejdi Biravar",
+            "amount": 20,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 10,
+          "kind": "due",
+          "written": "छोटूलालजी कोटड़ी | १४ ६ | २०",
+          "expect": {
+            "customer": null,
+            "name": "छोटूलालजी कोटड़ी",
+            "english": "Chhotulalji Kotdi",
+            "amount": 20,
+            "date": null,
+            "ref": null,
+            "uncertain": true
+          }
+        },
+        {
+          "line": 11,
+          "kind": "due",
+          "written": "गोविन्दरामजी ढोकली | १४ ६ | २०",
+          "expect": {
+            "customer": null,
+            "name": "गोविन्दरामजी ढोकली",
+            "english": "Govindramji Dhokli",
+            "amount": 20,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 12,
+          "kind": "due",
+          "written": "जीवनलालजी पीपलकोठी देवपुरा | १४ ६ | २०",
+          "expect": {
+            "customer": "Jivanlal Pipalkothi",
+            "name": "जीवनलालजी पीपलकोठी देवपुरा",
+            "english": "Jivanlalji Pipalkothi Devpura",
+            "amount": 20,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 13,
+          "kind": "due",
+          "written": "जीवनलाल फूलबाग देवपुरा | १४ ६ | २०",
+          "expect": {
+            "customer": "Jivanlal Phoolbagh",
+            "name": "जीवनलाल फूलबाग देवपुरा",
+            "english": "Jivanlal Phoolbagh Devpura",
+            "amount": 20,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 14,
+          "kind": "due",
+          "written": "ज्ञानचंदजी सोलंकी देवपुरा | १४ ६ | २०",
+          "expect": {
+            "customer": null,
+            "name": "ज्ञानचंदजी सोलंकी देवपुरा",
+            "english": "Gyanchandji Solanki Devpura",
+            "amount": 20,
+            "date": null,
+            "ref": null
+          }
+        },
+        {
+          "line": 15,
+          "kind": "due",
+          "written": "हीरालालजी कुण्डेरा | १४ ६ | २०",
+          "expect": {
+            "customer": "हीरालाल कुण्डेरा",
+            "name": "हीरालालजी कुण्डेरा",
+            "english": "Hiralalji Kundera",
+            "amount": 20,
+            "date": null,
+            "ref": null,
+            "uncertain": true,
+            "amountAlso": [],
+            "amountMayBeNull": true,
+            "note": "its amounts may be the row above it (the print slants); 20 or none"
+          }
+        },
+        {
+          "line": 16,
+          "kind": "total",
+          "written": "(table total) ३८३",
+          "amount": 383,
+          "uncertain": true
+        }
+      ]
+    },
+    {
+      "id": "r8-money-order",
+      "source": "derived from openly licensed sample photos; not included",
+      "what": "A money order acknowledgement of 1955, 'Rs 12, Rupees Twelve only' written by hand; payee and remitter covered. Paid: nothing to import.",
+      "lines": [
+        {
+          "line": 1,
+          "kind": "paid",
+          "written": "Acknowledgement | Amount of order Rs 12 | Rupees Twelve only",
+          "amount": 12
+        }
+      ]
+    }
+  ]
+}

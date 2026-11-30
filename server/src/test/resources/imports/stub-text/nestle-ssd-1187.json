@@ -1,0 +1,187 @@
+{
+ "about": "A Nestle distributor's invoice SSD/1187/2026-27 (OwnNamesPurchaseReadTest and imports/universal/nestle-ssd-1187.pdf), as the AI answers it: 16 lines with an MRP column, names as distributors print them (22 Nov 2026), with the short names OpenAI gave them that day (none for EVERYDAY, as a read with no short name).",
+ "match": [
+  "SSD/1187/2026-27"
+ ],
+ "answers": {
+  "PURCHASE_LINES": {
+   "doc_kind": "invoice",
+   "headings_seen": [
+    "Sr",
+    "Description of Goods",
+    "HSN",
+    "Qty",
+    "MRP",
+    "Rate",
+    "Amount"
+   ],
+   "header": {
+    "party": "SHREE SAI DISTRIBUTORS",
+    "invoice_number": "SSD/1187/2026-27",
+    "date": "2026-11-21",
+    "total": 36436.4
+   },
+   "rows": [
+    {
+     "product": "KIT KAT 2F MINI 24(12x2.1g) IN",
+     "quantity": 288.0,
+     "unit": "PC",
+     "price": 8.2,
+     "amount": 2361.6,
+     "mrp": 10.0,
+     "text": "1 KIT KAT 2F MINI 24(12x2.1g) IN 19053100 288 PC 10.00 8.20 2,361.60",
+     "short_name": "Kit Kat"
+    },
+    {
+     "product": "KIT KAT 4F 41.5G 24X IN",
+     "quantity": 48.0,
+     "unit": "PC",
+     "price": 42.5,
+     "amount": 2040.0,
+     "mrp": 50.0,
+     "text": "2 KIT KAT 4F 41.5G 24X IN 19053100 48 PC 50.00 42.50 2,040.00",
+     "short_name": "Kit Kat"
+    },
+    {
+     "product": "KIT KAT DESSERT DELIGHT 50G 24X",
+     "quantity": 24.0,
+     "unit": "PC",
+     "price": 42.5,
+     "amount": 1020.0,
+     "mrp": 50.0,
+     "text": "3 KIT KAT DESSERT DELIGHT 50G 24X 19053100 24 PC 50.00 42.50 1,020.00",
+     "short_name": "Kit Kat"
+    },
+    {
+     "product": "LACTOGEN PRO1 BIB 24x400g INNW",
+     "quantity": 12.0,
+     "unit": "PC",
+     "price": 401.0,
+     "amount": 4812.0,
+     "mrp": 460.0,
+     "text": "4 LACTOGEN PRO1 BIB 24x400g INNW 19053100 12 PC 460.00 401.00 4,812.00",
+     "short_name": "Lactogen Pro 1"
+    },
+    {
+     "product": "LACTOGEN PRO2 BIB 24x400g INNW",
+     "quantity": 12.0,
+     "unit": "PC",
+     "price": 409.0,
+     "amount": 4908.0,
+     "mrp": 470.0,
+     "text": "5 LACTOGEN PRO2 BIB 24x400g INNW 19053100 12 PC 470.00 409.00 4,908.00",
+     "short_name": "Lactogen Pro 2"
+    },
+    {
+     "product": "CERELAC WHEAT APPLE STG1 300G BIB",
+     "quantity": 6.0,
+     "unit": "PC",
+     "price": 248.0,
+     "amount": 1488.0,
+     "mrp": 285.0,
+     "text": "6 CERELAC WHEAT APPLE STG1 300G BIB 19053100 6 PC 285.00 248.00 1,488.00",
+     "short_name": "Cerelac 1"
+    },
+    {
+     "product": "CERELAC MULTIGRAIN DAL VEG STG3 300G",
+     "quantity": 6.0,
+     "unit": "PC",
+     "price": 261.0,
+     "amount": 1566.0,
+     "mrp": 300.0,
+     "text": "7 CERELAC MULTIGRAIN DAL VEG STG3 300G 19053100 6 PC 300.00 261.00 1,566.00",
+     "short_name": "Cerelac 3"
+    },
+    {
+     "product": "MAGGI 2MIN MASALA 70G 96X IN",
+     "quantity": 192.0,
+     "unit": "PC",
+     "price": 11.9,
+     "amount": 2284.8,
+     "mrp": 14.0,
+     "text": "8 MAGGI 2MIN MASALA 70G 96X IN 19053100 192 PC 14.00 11.90 2,284.80",
+     "short_name": "Maggi"
+    },
+    {
+     "product": "MAGGI 2MIN MASALA 280G 4PK 24X",
+     "quantity": 24.0,
+     "unit": "PC",
+     "price": 51.0,
+     "amount": 1224.0,
+     "mrp": 60.0,
+     "text": "9 MAGGI 2MIN MASALA 280G 4PK 24X 19053100 24 PC 60.00 51.00 1,224.00",
+     "short_name": "Maggi"
+    },
+    {
+     "product": "MAGGI MASALA-AE-MAGIC 6G 600X",
+     "quantity": 600.0,
+     "unit": "PC",
+     "price": 4.1,
+     "amount": 2460.0,
+     "mrp": 5.0,
+     "text": "10 MAGGI MASALA-AE-MAGIC 6G 600X 19053100 600 PC 5.00 4.10 2,460.00",
+     "short_name": "Maggi Masala"
+    },
+    {
+     "product": "BAR ONE 10/- 18G 40X",
+     "quantity": 160.0,
+     "unit": "PC",
+     "price": 8.3,
+     "amount": 1328.0,
+     "mrp": 10.0,
+     "text": "11 BAR ONE 10/- 18G 40X 19053100 160 PC 10.00 8.30 1,328.00",
+     "short_name": "Bar One"
+    },
+    {
+     "product": "MUNCH 5/- 8.9G 60X",
+     "quantity": 240.0,
+     "unit": "PC",
+     "price": 4.15,
+     "amount": 996.0,
+     "mrp": 5.0,
+     "text": "12 MUNCH 5/- 8.9G 60X 19053100 240 PC 5.00 4.15 996.00",
+     "short_name": "Munch"
+    },
+    {
+     "product": "NESCAFE CLASSIC JAR 50G",
+     "quantity": 12.0,
+     "unit": "PC",
+     "price": 178.0,
+     "amount": 2136.0,
+     "mrp": 210.0,
+     "text": "13 NESCAFE CLASSIC JAR 50G 19053100 12 PC 210.00 178.00 2,136.00",
+     "short_name": "Nescafe"
+    },
+    {
+     "product": "MILKYBAR CHOO 10/- 40X",
+     "quantity": 120.0,
+     "unit": "PC",
+     "price": 8.3,
+     "amount": 996.0,
+     "mrp": 10.0,
+     "text": "14 MILKYBAR CHOO 10/- 40X 19053100 120 PC 10.00 8.30 996.00",
+     "short_name": "Milkybar"
+    },
+    {
+     "product": "EVERYDAY DAIRY WHITENER 400G POUCH",
+     "quantity": 20.0,
+     "unit": "PC",
+     "price": 186.0,
+     "amount": 3720.0,
+     "mrp": 215.0,
+     "text": "15 EVERYDAY DAIRY WHITENER 400G POUCH 19053100 20 PC 215.00 186.00 3,720.00"
+    },
+    {
+     "product": "MILKMAID 400G TIN 48X",
+     "quantity": 24.0,
+     "unit": "PC",
+     "price": 129.0,
+     "amount": 3096.0,
+     "mrp": 150.0,
+     "text": "16 MILKMAID 400G TIN 48X 19053100 24 PC 150.00 129.00 3,096.00",
+     "short_name": "Milkmaid"
+    }
+   ]
+  }
+ }
+}

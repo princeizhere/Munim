@@ -1,0 +1,44 @@
+{
+  "rows" : [ {
+    "name" : "Tata Salt 1kg",
+    "category" : null,
+    "company" : null,
+    "unit" : "Pkt",
+    "qty" : null,
+    "sale_price" : 26,
+    "wholesale_price" : null,
+    "cost_price" : null,
+    "godown" : null,
+    "barcode" : null,
+    "readable" : true,
+    "text" : null
+  }, {
+    "name" : "Aashirvaad Atta 10kg",
+    "category" : null,
+    "company" : null,
+    "unit" : "Bag",
+    "qty" : null,
+    "sale_price" : 452,
+    "wholesale_price" : null,
+    "cost_price" : null,
+    "godown" : null,
+    "barcode" : null,
+    "readable" : true,
+    "text" : null
+  }, {
+    "name" : "Sugar 1kg (Cheeni)",
+    "category" : null,
+    "company" : null,
+    "unit" : "Kg",
+    "qty" : null,
+    "sale_price" : 44,
+    "wholesale_price" : null,
+    "cost_price" : null,
+    "godown" : null,
+    "barcode" : null,
+    "readable" : true,
+    "text" : null
+  } ],
+  "doc_kind" : "price_list",
+  "headings_seen" : [ "Item", "Unit", "Rate" ]
+}

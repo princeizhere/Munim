@@ -1,0 +1,60 @@
+{
+  "rows" : [ {
+    "product" : "PVC ELBOW 110MM",
+    "quantity" : 60,
+    "unit" : "PC",
+    "price" : 105,
+    "discount_percent" : 50,
+    "amount" : 3150,
+    "text" : null
+  }, {
+    "product" : "PVC TEE 110MM",
+    "quantity" : 15,
+    "unit" : "PC",
+    "price" : 150.4,
+    "discount_percent" : 50,
+    "amount" : 1128,
+    "text" : null
+  }, {
+    "product" : "SWR NANHI TRAP 110X75MM",
+    "quantity" : 25,
+    "unit" : "PC",
+    "price" : 165.1,
+    "discount_percent" : 50,
+    "amount" : 2063.75,
+    "text" : null
+  }, {
+    "product" : "SOLVENT CEMENT 250ML",
+    "quantity" : 12,
+    "unit" : "PC",
+    "price" : 210,
+    "discount_percent" : null,
+    "amount" : 2520,
+    "text" : null
+  }, {
+    "product" : "PVC PIPE 25MM 6KG",
+    "quantity" : 40,
+    "unit" : "PC",
+    "price" : 182.5,
+    "discount_percent" : 10,
+    "amount" : 6570,
+    "text" : null
+  }, {
+    "product" : "GATE VALVE 25MM",
+    "quantity" : 8,
+    "unit" : "PC",
+    "price" : 480,
+    "discount_percent" : null,
+    "amount" : 3840,
+    "text" : null
+  } ],
+  "doc_kind" : "invoice",
+  "headings_seen" : [ "S.No", "Description of Goods", "HSN/SAC", "Qty", "Rate", "per", "Disc %", "Amount" ],
+  "header" : {
+    "party" : "SHREE BALAJI PIPE TRADERS",
+    "invoice_number" : "SBT/1187",
+    "date" : "2026-10-28",
+    "sub_total" : 19271.75,
+    "total" : 23035
+  }
+}

@@ -1,0 +1,95 @@
+{
+ "about": "A distributor's invoice SSD/1190/2026-27 of hard cases (OwnNamesPurchaseReadTest and imports/universal/edge-ssd-1190.pdf), as the AI answers it (22 Nov 2026): a ketchup sachet the AI names Maggi Ketchup, Lux and Lifebuoy with more words than the firm's names (Lifebuoy with no short name), Munch (inactive in the firm), Kit Kat with no MRP, a 100g Pav Bhaji Masala and Nan Pro 2.",
+ "match": [
+  "SSD/1190/2026-27"
+ ],
+ "answers": {
+  "PURCHASE_LINES": {
+   "doc_kind": "invoice",
+   "headings_seen": [
+    "Sr",
+    "Description of Goods",
+    "Qty",
+    "MRP",
+    "Rate",
+    "Amount"
+   ],
+   "header": {
+    "party": "SHREE SAI DISTRIBUTORS",
+    "invoice_number": "SSD/1190/2026-27",
+    "date": "2026-11-22",
+    "total": 6112.2
+   },
+   "rows": [
+    {
+     "product": "MAGGI TOMATO KETCHUP SACHET 5/-",
+     "quantity": 100.0,
+     "unit": "PC",
+     "price": 4.1,
+     "amount": 410.0,
+     "text": "1 MAGGI TOMATO KETCHUP SACHET 5/- 100 PC 4.10 410.00",
+     "mrp": 5.0,
+     "short_name": "Maggi Ketchup"
+    },
+    {
+     "product": "LUX SOFT TOUCH SOAP 41G",
+     "quantity": 48.0,
+     "unit": "PC",
+     "price": 8.4,
+     "amount": 403.2,
+     "text": "2 LUX SOFT TOUCH SOAP 41G 48 PC 8.40 403.20",
+     "mrp": 10.0,
+     "short_name": "Lux"
+    },
+    {
+     "product": "LIFEBUOY TOTAL 10 SOAP 41G",
+     "quantity": 48.0,
+     "unit": "PC",
+     "price": 8.4,
+     "amount": 403.2,
+     "text": "3 LIFEBUOY TOTAL 10 SOAP 41G 48 PC 8.40 403.20",
+     "mrp": 10.0
+    },
+    {
+     "product": "MUNCH 5/- 8.9G 60X",
+     "quantity": 60.0,
+     "unit": "PC",
+     "price": 4.15,
+     "amount": 249.0,
+     "text": "4 MUNCH 5/- 8.9G 60X 60 PC 4.15 249.00",
+     "mrp": 5.0,
+     "short_name": "Munch"
+    },
+    {
+     "product": "KIT KAT 2F 24X IN",
+     "quantity": 24.0,
+     "unit": "PC",
+     "price": 8.2,
+     "amount": 196.8,
+     "text": "5 KIT KAT 2F 24X IN 24 PC 8.20 196.80",
+     "short_name": "Kit Kat"
+    },
+    {
+     "product": "EVEREST PAV BHAJI MASALA 100G",
+     "quantity": 10.0,
+     "unit": "PC",
+     "price": 55.0,
+     "amount": 550.0,
+     "text": "6 EVEREST PAV BHAJI MASALA 100G 10 PC 55.00 550.00",
+     "mrp": 64.0,
+     "short_name": "Pav Bhaji Masala"
+    },
+    {
+     "product": "NAN PRO 2 400G",
+     "quantity": 6.0,
+     "unit": "PC",
+     "price": 650.0,
+     "amount": 3900.0,
+     "text": "7 NAN PRO 2 400G 6 PC 650.00 3,900.00",
+     "mrp": 755.0,
+     "short_name": "Nan Pro 2"
+    }
+   ]
+  }
+ }
+}

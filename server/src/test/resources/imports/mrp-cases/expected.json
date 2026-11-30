@@ -1,0 +1,313 @@
+{
+ "note": "Expected MRP per purchase line (null = no MRP printed for that line). MRP is never guessed from the Rate.",
+ "bills": [
+  {
+   "bill": "bill-a-mrp-column",
+   "pdf": "bill-a-mrp-column.pdf",
+   "photo": "bill-a-mrp-column.png",
+   "lines": [
+    {
+     "line": 1,
+     "name": "TATA SALT 1KG",
+     "key": "TATA SALT",
+     "expected_mrp": 28,
+     "case": "MRP column + '1kg' in name"
+    },
+    {
+     "line": 2,
+     "name": "FEVICOL 50G",
+     "key": "FEVICOL",
+     "expected_mrp": null,
+     "case": "MRP cell blank + '50g' in name"
+    },
+    {
+     "line": 3,
+     "name": "GOOD DAY CASHEW RS 25 PACK",
+     "key": "GOOD DAY",
+     "expected_mrp": 30,
+     "case": "MRP column 30, name says Rs 25 (column wins)"
+    },
+    {
+     "line": 4,
+     "name": "GODREJ NO.1 SOAP 100G",
+     "key": "GODREJ",
+     "expected_mrp": null,
+     "case": "MRP cell blank + 'No.1' in name"
+    },
+    {
+     "line": 5,
+     "name": "COLGATE STRONG TEETH 100G",
+     "key": "COLGATE",
+     "expected_mrp": 58,
+     "case": "MRP column"
+    }
+   ]
+  },
+  {
+   "bill": "bill-b-mrp-in-name",
+   "pdf": "bill-b-mrp-in-name.pdf",
+   "photo": "bill-b-mrp-in-name.png",
+   "lines": [
+    {
+     "line": 1,
+     "name": "5 STAR 5/-",
+     "key": "5 STAR 5",
+     "expected_mrp": 5,
+     "case": "'5/-' in name"
+    },
+    {
+     "line": 2,
+     "name": "PARLE-G RS 10",
+     "key": "PARLE",
+     "expected_mrp": 10,
+     "case": "'Rs 10' in name"
+    },
+    {
+     "line": 3,
+     "name": "MAGGI ₹14",
+     "key": "MAGGI",
+     "expected_mrp": 14,
+     "case": "'₹14' in name"
+    },
+    {
+     "line": 4,
+     "name": "DAIRY MILK MRP 20",
+     "key": "DAIRY MILK",
+     "expected_mrp": 20,
+     "case": "'MRP 20' in name"
+    },
+    {
+     "line": 5,
+     "name": "LAYS (MRP-20)",
+     "key": "LAYS",
+     "expected_mrp": 20,
+     "case": "'(MRP-20)' in name"
+    },
+    {
+     "line": 6,
+     "name": "CLINIC PLUS RS.2 SACHET",
+     "key": "CLINIC",
+     "expected_mrp": 2,
+     "case": "'Rs.2' in name"
+    },
+    {
+     "line": 7,
+     "name": "SURF EXCEL 1KG @140",
+     "key": "SURF",
+     "expected_mrp": 140,
+     "case": "'@140' in name"
+    },
+    {
+     "line": 8,
+     "name": "5 STAR",
+     "key": "5 STAR",
+     "expected_mrp": null,
+     "case": "'5 Star' with no price"
+    },
+    {
+     "line": 9,
+     "name": "SHIP MATCHBOX BOX OF 12",
+     "key": "MATCH",
+     "expected_mrp": null,
+     "case": "'Box of 12' (not a price)"
+    },
+    {
+     "line": 10,
+     "name": "RIN BAR 250G",
+     "key": "RIN",
+     "expected_mrp": null,
+     "case": "plain Rate, no discount"
+    }
+   ]
+  },
+  {
+   "bill": "bill-c-discount-pack-secondline",
+   "pdf": "bill-c-discount-pack-secondline.pdf",
+   "photo": "bill-c-discount-pack-secondline.png",
+   "lines": [
+    {
+     "line": 1,
+     "name": "PVC PIPE 110MM 6KG 3MTR",
+     "key": "PVC PIPE",
+     "expected_mrp": null,
+     "case": "Rate 105, Disc 50% (DDS style, no MRP printed) + '110MM'"
+    },
+    {
+     "line": 2,
+     "name": "PVC ELBOW 110MM",
+     "key": "ELBOW",
+     "expected_mrp": null,
+     "case": "Rate 80, Disc 50% (no MRP printed)"
+    },
+    {
+     "line": 3,
+     "name": "FEVI KWIK BOX OF 12, MRP 10 EACH",
+     "key": "FEVI KWIK",
+     "expected_mrp": 10,
+     "case": "pack line 'Box of 12, MRP 10 each' (10 per unit)"
+    },
+    {
+     "line": 4,
+     "name": "ASIAN PAINTS TRACTOR EMULSION 1L",
+     "key": "TRACTOR",
+     "expected_mrp": 285,
+     "case": "MRP on a second line under the name"
+    },
+    {
+     "line": 5,
+     "name": "CELLO TAPE 2 INCH",
+     "key": "CELLO",
+     "expected_mrp": null,
+     "case": "plain Rate, no discount"
+    }
+   ]
+  },
+  {
+   "bill": "bill-d-hindi",
+   "pdf": "bill-d-hindi.pdf",
+   "photo": "bill-d-hindi.png",
+   "lines": [
+    {
+     "line": 1,
+     "name": "टाटा नमक 1 किलो",
+     "key": "टाटा",
+     "expected_mrp": 28,
+     "case": "Hindi name, एमआरपी column"
+    },
+    {
+     "line": 2,
+     "name": "पारले-जी बिस्कुट",
+     "key": "पारले",
+     "expected_mrp": 10,
+     "case": "Hindi name, एमआरपी column"
+    },
+    {
+     "line": 3,
+     "name": "सर्फ एक्सेल 500 ग्राम",
+     "key": "सर्फ",
+     "expected_mrp": null,
+     "case": "Hindi name, एमआरपी cell blank"
+    },
+    {
+     "line": 4,
+     "name": "डेटॉल साबुन ₹40",
+     "key": "डेटॉल",
+     "expected_mrp": 40,
+     "case": "Hindi name with '₹40', MRP cell blank"
+    }
+   ]
+  },
+  {
+   "bill": "bill-e-mrp-dots",
+   "pdf": "bill-e-mrp-dots.pdf",
+   "photo": "bill-e-mrp-dots.png",
+   "lines": [
+    {
+     "line": 1,
+     "name": "HARPIC 500ML",
+     "key": "HARPIC",
+     "expected_mrp": 99,
+     "case": "column headed 'M.R.P.'"
+    },
+    {
+     "line": 2,
+     "name": "LIZOL 500ML",
+     "key": "LIZOL",
+     "expected_mrp": 115,
+     "case": "column headed 'M.R.P.'"
+    },
+    {
+     "line": 3,
+     "name": "ODONIL 50G",
+     "key": "ODONIL",
+     "expected_mrp": null,
+     "case": "'M.R.P.' cell blank"
+    }
+   ]
+  },
+  {
+   "bill": "bill-f-retail-price",
+   "pdf": "bill-f-retail-price.pdf",
+   "photo": "bill-f-retail-price.png",
+   "lines": [
+    {
+     "line": 1,
+     "name": "AASHIRVAAD ATTA 5KG",
+     "key": "ATTA",
+     "expected_mrp": 285,
+     "case": "column headed 'Retail Price'"
+    },
+    {
+     "line": 2,
+     "name": "FORTUNE SOYA OIL 1L",
+     "key": "FORTUNE",
+     "expected_mrp": 165,
+     "case": "column headed 'Retail Price'"
+    },
+    {
+     "line": 3,
+     "name": "EVEREST GARAM MASALA 100G",
+     "key": "EVEREST",
+     "expected_mrp": 92,
+     "case": "column headed 'Retail Price'"
+    }
+   ]
+  },
+  {
+   "bill": "bill-g-list-price",
+   "pdf": "bill-g-list-price.pdf",
+   "photo": "bill-g-list-price.png",
+   "lines": [
+    {
+     "line": 1,
+     "name": "ANCHOR 6A SWITCH",
+     "key": "ANCHOR",
+     "expected_mrp": 42,
+     "case": "column headed 'List Price' + '6A' in name"
+    },
+    {
+     "line": 2,
+     "name": "HAVELLS 1.5 SQMM WIRE 90M",
+     "key": "HAVELLS",
+     "expected_mrp": 2450,
+     "case": "column headed 'List Price' + '1.5 SQMM 90M' in name"
+    },
+    {
+     "line": 3,
+     "name": "PHILIPS 9W LED BULB",
+     "key": "PHILIPS",
+     "expected_mrp": null,
+     "case": "'List Price' cell blank + '9W' in name"
+    }
+   ]
+  },
+  {
+   "bill": "bill-h-printed-price",
+   "pdf": "bill-h-printed-price.pdf",
+   "photo": "bill-h-printed-price.png",
+   "lines": [
+    {
+     "line": 1,
+     "name": "CLASSMATE NOTEBOOK 172 PAGES",
+     "key": "CLASSMATE",
+     "expected_mrp": 60,
+     "case": "column headed 'Printed Price' + '172 pages' in name"
+    },
+    {
+     "line": 2,
+     "name": "REYNOLDS 045 PEN BOX OF 10",
+     "key": "REYNOLDS",
+     "expected_mrp": 100,
+     "case": "column headed 'Printed Price' + 'Box of 10'"
+    },
+    {
+     "line": 3,
+     "name": "NATRAJ PENCIL HB",
+     "key": "NATRAJ",
+     "expected_mrp": null,
+     "case": "'Printed Price' cell blank"
+    }
+   ]
+  }
+ ]
+}

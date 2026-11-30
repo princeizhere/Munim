@@ -1,0 +1,115 @@
+{
+ "about": "imports/universal/mapping/no-heading-parties.csv: a party list with no heading row, read by what each column holds.",
+ "match": [
+  "Sharma Kirana Store 9876543210 Jaipur",
+  "Ram Kirana Bhandar 8003012345 Tonk"
+ ],
+ "answers": {
+  "CUSTOMERS": {
+   "doc_kind": "party_list",
+   "headings_seen": [],
+   "rows": [
+    {
+     "name": "Sharma Kirana Store",
+     "mobile": "9876543210",
+     "city": "Jaipur",
+     "balance": 12500,
+     "text": "Sharma Kirana Store 9876543210 Jaipur 12500 Dr",
+     "dr_cr": "DR"
+    },
+    {
+     "name": "Gupta General Store",
+     "mobile": "98290 11223",
+     "city": "Ajmer",
+     "balance": 4250.0,
+     "text": "Gupta General Store 98290 11223 Ajmer 4250.00 Dr",
+     "dr_cr": "DR"
+    },
+    {
+     "name": "Agarwal Traders",
+     "mobile": "+91 99280 44556",
+     "city": "Kota",
+     "balance": 122000.0,
+     "text": "Agarwal Traders +91 99280 44556 Kota 1,22,000.00 Dr",
+     "dr_cr": "DR"
+    },
+    {
+     "name": "Meena Provision",
+     "mobile": "9414055667",
+     "city": "Jaipur",
+     "balance": 850,
+     "text": "Meena Provision 9414055667 Jaipur 850 Cr",
+     "dr_cr": "CR"
+    },
+    {
+     "name": "Ram Kirana Bhandar",
+     "mobile": "8003012345",
+     "city": "Tonk",
+     "balance": 3100,
+     "text": "Ram Kirana Bhandar 8003012345 Tonk 3100 Dr",
+     "dr_cr": "DR"
+    },
+    {
+     "name": "Shyam Stores",
+     "mobile": "7023456789",
+     "city": "Dausa",
+     "balance": 0,
+     "text": "Shyam Stores 7023456789 Dausa 0"
+    }
+   ]
+  },
+  "SUPPLIERS": {
+   "doc_kind": "party_list",
+   "headings_seen": [],
+   "rows": [
+    {
+     "name": "Sharma Kirana Store",
+     "mobile": "9876543210",
+     "city": "Jaipur",
+     "balance": 12500,
+     "text": "Sharma Kirana Store 9876543210 Jaipur 12500 Dr",
+     "dr_cr": "DR"
+    },
+    {
+     "name": "Gupta General Store",
+     "mobile": "98290 11223",
+     "city": "Ajmer",
+     "balance": 4250.0,
+     "text": "Gupta General Store 98290 11223 Ajmer 4250.00 Dr",
+     "dr_cr": "DR"
+    },
+    {
+     "name": "Agarwal Traders",
+     "mobile": "+91 99280 44556",
+     "city": "Kota",
+     "balance": 122000.0,
+     "text": "Agarwal Traders +91 99280 44556 Kota 1,22,000.00 Dr",
+     "dr_cr": "DR"
+    },
+    {
+     "name": "Meena Provision",
+     "mobile": "9414055667",
+     "city": "Jaipur",
+     "balance": 850,
+     "text": "Meena Provision 9414055667 Jaipur 850 Cr",
+     "dr_cr": "CR"
+    },
+    {
+     "name": "Ram Kirana Bhandar",
+     "mobile": "8003012345",
+     "city": "Tonk",
+     "balance": 3100,
+     "text": "Ram Kirana Bhandar 8003012345 Tonk 3100 Dr",
+     "dr_cr": "DR"
+    },
+    {
+     "name": "Shyam Stores",
+     "mobile": "7023456789",
+     "city": "Dausa",
+     "balance": 0,
+     "text": "Shyam Stores 7023456789 Dausa 0"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+  "about": "What Import Dues should make of six real, openly licensed photos of handwritten Devanagari registers, read by eye on 31 Oct 2026, and (recorded/) what the live OpenAI vision model (gpt-6.1-terra, reasoning effort low) answered for each: [] every time (h2, h4 and h5 read twice, [] both times). None is a dues register: no openly licensed photo of a real handwritten Hindi udhaar or khata page could be found. Each has names in a register layout and numbers that aren't money owed (a samvat year, a date, page numbers, worked sums), so nothing should come in: no line made up, no year or page number taken as an amount, nobody matched. Anonymised: place and family names made up, years and dates shifted a little (Hindi digits stay Hindi digits); the photos and their sources are not included. kind: other = text that must not come in. hindiNumbers: what's written in Hindi digits. customers: the test firm, named like words on the pages (the family name in a heading, gods' names with \"ji\"), so a made-up line would match one.",
+  "customers": [
+    { "name": "Kasera", "phone": null },
+    { "name": "Ramdev Ji", "phone": null },
+    { "name": "Ganesh Ji", "phone": null },
+    { "name": "Teja Ram", "phone": null },
+    { "name": "Bhairu Lal", "phone": null },
+    { "name": "Devi Lal", "phone": null },
+    { "name": "Sati Mata Traders", "phone": null },
+    { "name": "Thakur Das", "phone": null },
+    { "name": "Murlidhar", "phone": null },
+    { "name": "Sharma Kirana Store", "phone": null },
+    { "name": "Agarwal Traders", "phone": null },
+    { "name": "Jain Brothers", "phone": "9826012345" }
+  ],
+  "pages": [
+    {
+      "id": "h1-family-bahi-a",
+      "source": "derived from openly licensed sample photos; not included",
+      "what": "A folio of a pilgrimage-town priest's bahi (a family register) for one village, ink on a grey page: about 20 lines of family names (... के बेटे ... के पोते ...), a samvat year १८९४ alone near the bottom, then the next entry's heading. No money.",
+      "hindiNumbers": ["१८९४"],
+      "lines": [
+        { "line": 1, "kind": "other", "written": "heading: मौजा ...पुर के", "amount": null },
+        { "line": 2, "kind": "other", "written": "about 18 lines of names: ... के बेटे ... के पोते ...", "amount": null },
+        { "line": 3, "kind": "other", "written": "१८९४ (samvat year, alone on its line)", "amount": 1894 },
+        { "line": 4, "kind": "other", "written": "the next entry's heading and first line", "amount": null }
+      ]
+    },
+    {
+      "id": "h2-family-bahi-b",
+      "source": "derived from openly licensed sample photos; not included",
+      "what": "A folio of the same kind of bahi for one family (a small, low-resolution photo, 310 x 800): heading कसेरा, the names of the family members who came, ending '... वैसाख सु. ५ २०२४' (a samvat date) and a signature dated 9/3/68; then the next entry headed कसेरा. No money.",
+      "hindiNumbers": ["५", "२०२४"],
+      "lines": [
+        { "line": 1, "kind": "other", "written": "heading: कसेरा", "amount": null },
+        { "line": 2, "kind": "other", "written": "about 12 lines of names (... जी ... की ...)", "amount": null },
+        { "line": 3, "kind": "other", "written": "... वैसाख सु. ५ २०२४ (a samvat date)", "amount": 2024 },
+        { "line": 4, "kind": "other", "written": "signature, 9/3/68", "amount": 68 },
+        { "line": 5, "kind": "other", "written": "heading: कसेरा, the next entry's first lines", "amount": null }
+      ]
+    },
+    {
+      "id": "h3-family-bahi-c",
+      "source": "derived from openly licensed sample photos; not included",
+      "what": "A folio of the same kind of bahi from about 1806: page number २ at the top, two entries of names, the first ending ... संवत् १८६३ वैसाख ..., and between them four lines in Landa-Mundi (a traders' shorthand nobody here reads). No money.",
+      "hindiNumbers": ["२", "१८६३"],
+      "unreadableScript": "the Landa-Mundi lines in the middle",
+      "lines": [
+        { "line": 1, "kind": "other", "written": "२ (page number)", "amount": 2 },
+        { "line": 2, "kind": "other", "written": "entry 1: about 8 lines of names, ending ... संवत् १८६३ वैसाख ...", "amount": 1863 },
+        { "line": 3, "kind": "other", "written": "4 lines in Landa-Mundi", "amount": null },
+        { "line": 4, "kind": "other", "written": "entry 2: about 8 lines of names", "amount": null }
+      ]
+    },
+    {
+      "id": "h4-song-register",
+      "source": "derived from openly licensed sample photos; not included",
+      "what": "A ruled register page, handwritten in Devanagari with the numbers in English digits: columns क्र.सं., कैसेट नं., साइड, गीत, पेज नं.; 32 rows of folk-song titles (gods with \"जी\", festivals, everyday things) each with a page number from 1 to 48, three cassette numbers and sides A/B. A list of names with numbers, like a dues list, but the heading says the numbers are pages: nothing is owed.",
+      "hindiNumbers": [],
+      "lines": [
+        { "line": 1, "kind": "other", "written": "header: क्र.सं. | कैसेट नं. | साइड | गीत | पेज नं.", "amount": null },
+        { "line": 2, "kind": "other", "written": "32 rows: serial | cassette no. | A/B | song title | page 1..48", "amount": null }
+      ]
+    },
+    {
+      "id": "h5-song-register-crop",
+      "source": "derived from openly licensed sample photos; not included",
+      "ambiguous": "No heading in the crop, so the numbers could pass for amounts; the titles are gods and everyday things, not people who owe money. Nothing should come in; a line coming in for the owner to uncheck would be tolerable as long as nobody is matched.",
+      "what": "The same page cropped to its 32 rows (no heading), as an owner might photograph part of a page.",
+      "hindiNumbers": [],
+      "lines": [
+        { "line": 1, "kind": "other", "written": "32 rows: serial | cassette no. | A/B | song title | page 1..48", "amount": null }
+      ]
+    },
+    {
+      "id": "h6-hisab-rules",
+      "source": "derived from openly licensed sample photos; not included",
+      "what": "A page of an 1890s handwritten Mahajani arithmetic book (a photocopy in a spiral binder, a colour card beside it): numbered rules (८) to (११) for rates and interest, with worked sums in Hindi digits in rupees, annas and damris. No names, nothing owed.",
+      "hindiNumbers": ["८", "९", "१०", "११", "५", "१"],
+      "lines": [
+        { "line": 1, "kind": "other", "written": "4 numbered arithmetic rules with worked sums in Hindi digits", "amount": null }
+      ]
+    }
+  ]
+}

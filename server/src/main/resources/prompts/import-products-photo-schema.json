@@ -1,0 +1,181 @@
+{
+  "name": "import_products_photo",
+  "keep_object": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "doc_kind": {
+        "type": "string",
+        "enum": [
+          "invoice",
+          "price_list",
+          "stock_list",
+          "party_list",
+          "register",
+          "other"
+        ],
+        "description": "What the page is."
+      },
+      "rows": {
+        "type": "array",
+        "description": "One element per item line, in the order written.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The item's name exactly as written; null if it can't be read."
+            },
+            "short_name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The name a shopkeeper says: the brand only, from this line's own words, title-cased, with its stage number when the line has one, split from its word (\"PRO1\" -> \"Pro 1\", \"STG2\" -> \"2\"); no range, flavour or variant words, codes, sizes, counts or prices (\"KIT KAT 2F 24F 18(1+2X22.5g) Festive IN\" -> \"Kit Kat\"; \"KIT KAT 4 Finger 18(1x38.5g)\" -> \"Kit Kat\"; \"KIT KAT DELIGHTS Caramel 12(12x5g)\" -> \"Kit Kat\"; \"MAGGI 2-MINN Masala 96x70g NR IN\" -> \"Maggi\"; \"LACTOGEN PRO1 BIB 24x400g\" -> \"Lactogen Pro 1\"; \"CERELAC STG1 Wheat Apple 24x300g WS IN\" -> \"Cerelac 1\"); null if none."
+            },
+            "category": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The category or group the item is listed under; null if none."
+            },
+            "company": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The company or brand; null if none."
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The unit (PC, KG, BOX...); null if none."
+            },
+            "qty": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The quantity in stock; null if none."
+            },
+            "sale_price": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The selling rate per unit in rupees; null if none. Never the MRP. On an invoice: null unless the bill shows a separate selling price."
+            },
+            "cost_price": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The purchase or cost rate per unit; on an invoice, the bill's rate (what the shop pays). null if none. Never the MRP."
+            },
+            "mrp": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The MRP (maximum retail price) per unit in rupees, from an MRP column or printed with the item; null if none. Never the rate or the amount."
+            },
+            "godown": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The godown or location; null if none."
+            },
+            "readable": {
+              "type": "boolean",
+              "description": "false if the name or a number on the line can't be made out with confidence."
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "null when readable is true (a clean line costs no answer time); when it is false, the whole line as seen, with ? for unreadable characters."
+            }
+          },
+          "required": [
+            "name",
+            "short_name",
+            "category",
+            "company",
+            "unit",
+            "qty",
+            "sale_price",
+            "cost_price",
+            "mrp",
+            "godown",
+            "readable",
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "headings_seen": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "The column headings seen on the page, as written, left to right; empty if none."
+      },
+      "header": {
+        "type": "object",
+        "description": "A bill's (invoice's) header as printed, to tell the same bill imported again; every part null on a list that isn't a bill.",
+        "properties": {
+          "party": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The seller's (supplier's) firm name printed at the top; never the buyer's; null if none."
+          },
+          "invoice_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The invoice or bill number as printed; null if none."
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The bill date as YYYY-MM-DD (written day first in India); null if none or unclear."
+          },
+          "total": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The bill's final total (grand total) in rupees as printed; null if none."
+          }
+        },
+        "required": [
+          "party",
+          "invoice_number",
+          "date",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "rows",
+      "doc_kind",
+      "headings_seen",
+      "header"
+    ],
+    "additionalProperties": false
+  }
+}

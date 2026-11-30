@@ -1,0 +1,258 @@
+{
+ "about": "The Tally invoice DDS/2289/2026-27 (TallyInvoicePdfImportTest and imports/universal/tally-invoice-dds-2289.pdf), as the AI answers it: 13 item lines; ROUND OFF, CARTING and Total aren't lines.",
+ "match": [
+  "DDS/2289/2026-27"
+ ],
+ "answers": {
+  "PURCHASE_LINES": {
+   "doc_kind": "invoice",
+   "headings_seen": [
+    "Sl No.",
+    "Description of Goods",
+    "Quantity",
+    "Rate",
+    "per",
+    "Disc. %",
+    "Amount"
+   ],
+   "header": {
+    "party": "DDS",
+    "invoice_number": "DDS/2289/2026-27",
+    "date": "2026-09-30",
+    "sub_total": 53589.63,
+    "total": 54540.0
+   },
+   "rows": [
+    {
+     "product": "PLASTO PVC ELBOW 110MM",
+     "quantity": 60.0,
+     "unit": "PC",
+     "price": 105.0,
+     "discount_percent": 50.0,
+     "amount": 3150.0,
+     "text": "1 PLASTO PVC ELBOW 110MM 60 PC 105.00 PC 50 % 3,150.00"
+    },
+    {
+     "product": "PLASTO PVC TEE 110MM",
+     "quantity": 15.0,
+     "unit": "PC",
+     "price": 150.4,
+     "discount_percent": 50.0,
+     "amount": 1128.0,
+     "text": "2 PLASTO PVC TEE 110MM 15 PC 150.40 PC 50 % 1,128.00"
+    },
+    {
+     "product": "PLASTO SWR NANHI TRAP 110X75MM",
+     "quantity": 25.0,
+     "unit": "PC",
+     "price": 165.1,
+     "discount_percent": 50.0,
+     "amount": 2063.75,
+     "text": "3 PLASTO SWR NANHI TRAP 110X75MM 25 PC 165.10 PC 50 % 2,063.75"
+    },
+    {
+     "product": "PLASTO PVC ELBOW 75MM",
+     "quantity": 50.0,
+     "unit": "PC",
+     "price": 52.7,
+     "discount_percent": 50.0,
+     "amount": 1317.5,
+     "text": "4 PLASTO PVC ELBOW 75MM 50 PC 52.70 PC 50 % 1,317.50"
+    },
+    {
+     "product": "PLASTO SWR COUPLER 110MM",
+     "quantity": 20.0,
+     "unit": "PC",
+     "price": 137.5,
+     "discount_percent": 50.0,
+     "amount": 1375.0,
+     "text": "5 PLASTO SWR COUPLER 110MM 20 PC 137.50 PC 50 % 1,375.00"
+    },
+    {
+     "product": "PLASTO SWR PLAIN TEE 110MM",
+     "quantity": 17.0,
+     "unit": "PC",
+     "price": 227.1,
+     "discount_percent": 50.0,
+     "amount": 1930.35,
+     "text": "6 PLASTO SWR PLAIN TEE 110MM 17 PC 227.10 PC 50 % 1,930.35"
+    },
+    {
+     "product": "PLASTO SWR PLAIN TEE 75MM",
+     "quantity": 46.0,
+     "unit": "PC",
+     "price": 108.0,
+     "discount_percent": 50.0,
+     "amount": 2484.0,
+     "text": "7 PLASTO SWR PLAIN TEE 75MM 46 PC 108.00 PC 50 % 2,484.00"
+    },
+    {
+     "product": "PLASTO PVC COUPLER 63MM",
+     "quantity": 24.0,
+     "unit": "PC",
+     "price": 30.5,
+     "discount_percent": 50.0,
+     "amount": 366.0,
+     "text": "8 PLASTO PVC COUPLER 63MM 24 PC 30.50 PC 50 % 366.00"
+    },
+    {
+     "product": "PLASTO SWR PIPE 110MM (ISI)",
+     "quantity": 30.0,
+     "unit": "PC",
+     "price": 1222.0,
+     "discount_percent": 60.4,
+     "amount": 14517.36,
+     "text": "9 PLASTO SWR PIPE 110MM (ISI) 30 PC 1,222.00 PC 60.40 % 14,517.36"
+    },
+    {
+     "product": "PLASTO SWR PIPE 75MM (ISI)",
+     "quantity": 30.0,
+     "unit": "PC",
+     "price": 689.0,
+     "discount_percent": 60.4,
+     "amount": 8185.32,
+     "text": "10 PLASTO SWR PIPE 75MM (ISI) 30 PC 689.00 PC 60.40 % 8,185.32"
+    },
+    {
+     "product": "PLASTO PVC PIPE (4KG) (SMART 2340) 110MM",
+     "quantity": 10.0,
+     "unit": "PC",
+     "price": 2340.0,
+     "discount_percent": 60.4,
+     "amount": 9266.4,
+     "text": "11 PLASTO PVC PIPE (4KG) (SMART 2340) 110MM 10 PC 2,340.00 PC 60.40 % 9,266.40"
+    },
+    {
+     "product": "PLASTO PVC PIPE (4KG) 75MM",
+     "quantity": 10.0,
+     "unit": "PC",
+     "price": 1360.0,
+     "discount_percent": 60.4,
+     "amount": 5385.6,
+     "text": "12 PLASTO PVC PIPE (4KG) 75MM 10 PC 1,360.00 PC 60.40 % 5,385.60"
+    },
+    {
+     "product": "PLASTO PVC PIPE (6KG) 40MM (3MTR)",
+     "quantity": 20.0,
+     "unit": "PC",
+     "price": 305.6,
+     "discount_percent": 60.4,
+     "amount": 2420.35,
+     "text": "13 PLASTO PVC PIPE (6KG) 40MM (3MTR) 20 PC 305.60 PC 60.40 % 2,420.35"
+    }
+   ]
+  },
+  "PRODUCTS": {
+   "doc_kind": "invoice",
+   "headings_seen": [
+    "Sl No.",
+    "Description of Goods",
+    "Quantity",
+    "Rate",
+    "per",
+    "Disc. %",
+    "Amount"
+   ],
+   "header": {
+    "party": "DDS",
+    "invoice_number": "DDS/2289/2026-27",
+    "date": "2026-09-30",
+    "sub_total": 53589.63,
+    "total": 54540.0
+   },
+   "rows": [
+    {
+     "name": "PLASTO PVC ELBOW 110MM",
+     "qty": 60.0,
+     "unit": "PC",
+     "cost_price": 52.5,
+     "text": "1 PLASTO PVC ELBOW 110MM 60 PC 105.00 PC 50 % 3,150.00"
+    },
+    {
+     "name": "PLASTO PVC TEE 110MM",
+     "qty": 15.0,
+     "unit": "PC",
+     "cost_price": 75.2,
+     "text": "2 PLASTO PVC TEE 110MM 15 PC 150.40 PC 50 % 1,128.00"
+    },
+    {
+     "name": "PLASTO SWR NANHI TRAP 110X75MM",
+     "qty": 25.0,
+     "unit": "PC",
+     "cost_price": 82.55,
+     "text": "3 PLASTO SWR NANHI TRAP 110X75MM 25 PC 165.10 PC 50 % 2,063.75"
+    },
+    {
+     "name": "PLASTO PVC ELBOW 75MM",
+     "qty": 50.0,
+     "unit": "PC",
+     "cost_price": 26.35,
+     "text": "4 PLASTO PVC ELBOW 75MM 50 PC 52.70 PC 50 % 1,317.50"
+    },
+    {
+     "name": "PLASTO SWR COUPLER 110MM",
+     "qty": 20.0,
+     "unit": "PC",
+     "cost_price": 68.75,
+     "text": "5 PLASTO SWR COUPLER 110MM 20 PC 137.50 PC 50 % 1,375.00"
+    },
+    {
+     "name": "PLASTO SWR PLAIN TEE 110MM",
+     "qty": 17.0,
+     "unit": "PC",
+     "cost_price": 113.55,
+     "text": "6 PLASTO SWR PLAIN TEE 110MM 17 PC 227.10 PC 50 % 1,930.35"
+    },
+    {
+     "name": "PLASTO SWR PLAIN TEE 75MM",
+     "qty": 46.0,
+     "unit": "PC",
+     "cost_price": 54.0,
+     "text": "7 PLASTO SWR PLAIN TEE 75MM 46 PC 108.00 PC 50 % 2,484.00"
+    },
+    {
+     "name": "PLASTO PVC COUPLER 63MM",
+     "qty": 24.0,
+     "unit": "PC",
+     "cost_price": 15.25,
+     "text": "8 PLASTO PVC COUPLER 63MM 24 PC 30.50 PC 50 % 366.00"
+    },
+    {
+     "name": "PLASTO SWR PIPE 110MM (ISI)",
+     "qty": 30.0,
+     "unit": "PC",
+     "cost_price": 483.91,
+     "text": "9 PLASTO SWR PIPE 110MM (ISI) 30 PC 1,222.00 PC 60.40 % 14,517.36"
+    },
+    {
+     "name": "PLASTO SWR PIPE 75MM (ISI)",
+     "qty": 30.0,
+     "unit": "PC",
+     "cost_price": 272.84,
+     "text": "10 PLASTO SWR PIPE 75MM (ISI) 30 PC 689.00 PC 60.40 % 8,185.32"
+    },
+    {
+     "name": "PLASTO PVC PIPE (4KG) (SMART 2340) 110MM",
+     "qty": 10.0,
+     "unit": "PC",
+     "cost_price": 926.64,
+     "text": "11 PLASTO PVC PIPE (4KG) (SMART 2340) 110MM 10 PC 2,340.00 PC 60.40 % 9,266.40"
+    },
+    {
+     "name": "PLASTO PVC PIPE (4KG) 75MM",
+     "qty": 10.0,
+     "unit": "PC",
+     "cost_price": 538.56,
+     "text": "12 PLASTO PVC PIPE (4KG) 75MM 10 PC 1,360.00 PC 60.40 % 5,385.60"
+    },
+    {
+     "name": "PLASTO PVC PIPE (6KG) 40MM (3MTR)",
+     "qty": 20.0,
+     "unit": "PC",
+     "cost_price": 121.02,
+     "text": "13 PLASTO PVC PIPE (6KG) 40MM (3MTR) 20 PC 305.60 PC 60.40 % 2,420.35"
+    }
+   ]
+  }
+ }
+}

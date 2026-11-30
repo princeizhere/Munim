@@ -1,0 +1,48 @@
+{
+ "about": "A distributor's invoice SSD/1195/2026-27 (LooseLinesPurchaseTest and imports/universal/loose-ssd-1195.pdf), as the AI answers it (22 Nov 2026): a Cerelac line of 2 CS + 5 EA at a piece's rate, and a Munch line in pieces.",
+ "match": [
+  "SSD/1195/2026-27"
+ ],
+ "answers": {
+  "PURCHASE_LINES": {
+   "doc_kind": "invoice",
+   "headings_seen": [
+    "Sr",
+    "Description of Goods",
+    "Qty",
+    "MRP",
+    "Rate",
+    "Amount"
+   ],
+   "header": {
+    "party": "SHREE SAI DISTRIBUTORS",
+    "invoice_number": "SSD/1195/2026-27",
+    "date": "2026-11-22",
+    "total": 13962.45
+   },
+   "rows": [
+    {
+     "product": "CERELAC STG1 Wheat Apple 24x300g WS IN",
+     "short_name": "Cerelac 1",
+     "quantity": 2.0,
+     "unit": "CS",
+     "price": 244.65,
+     "amount": 12966.45,
+     "mrp": 280.0,
+     "text": "1 CERELAC STG1 Wheat Apple 24x300g WS IN 2 CS + 5 EA 244.65 12,966.45",
+     "loose_pieces": 5.0
+    },
+    {
+     "product": "MUNCH 5/- 8.9G 60X",
+     "short_name": "Munch",
+     "quantity": 240.0,
+     "unit": "PC",
+     "price": 4.15,
+     "amount": 996.0,
+     "mrp": 5.0,
+     "text": "2 MUNCH 5/- 8.9G 60X 240 PC 4.15 996.00"
+    }
+   ]
+  }
+ }
+}
